@@ -7418,3 +7418,10 @@ body.pagina-termos-premium{
 .qa-categorias-home .qa-cat-card:is(:hover, :focus-visible) .qa-cat-img img {
   transform: translateY(-9px) scale(1.68);
 }
+.qa-categorias-home .qa-cat-img img {
+  transform: translateY(0) scale(1.55);
+}
+
+.qa-categorias-home .qa-cat-card:is(:hover, :focus-visible) .qa-cat-img img {
+  transform: translateY(-4px) scale(1.68);
+}
