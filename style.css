@@ -7392,3 +7392,22 @@ body.pagina-termos-premium{
     transition: none;
   }
 }
+/* Esconde a barra e mantém a rolagem horizontal */
+.qa-categorias-home {
+  scrollbar-width: none;
+}
+
+.qa-categorias-home::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fotos maiores, com destaque acima da borda vermelha */
+.qa-categorias-home .qa-cat-img img {
+  width: min(100%, 170px);
+  height: 108px;
+  transform: translateY(-13px) scale(1.48);
+}
+
+.qa-categorias-home .qa-cat-card:is(:hover, :focus-visible) .qa-cat-img img {
+  transform: translateY(-17px) scale(1.60);
+}
