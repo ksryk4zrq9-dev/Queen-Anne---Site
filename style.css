@@ -7131,6 +7131,134 @@ body.pagina-termos-premium{
     transition: none;
   }
 }
+/* Queen Anne: adicione ao final do style.css. */
+.qa-categorias-home {
+  --qa-titulo-altura: 46px;
+  --qa-separacao: 12px;
+  --qa-raio: 24px;
+  --qa-vermelho-categoria: linear-gradient(180deg, #e3212c, #a20916);
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(132px, 1fr);
+  gap: 10px;
+  max-width: none;
+  justify-content: normal;
+  overflow-x: auto;
+  padding: 4px 4px 10px;
+  scroll-padding-inline: 4px;
+}
+
+.qa-categorias-home .qa-cat-card {
+  position: relative;
+  isolation: isolate;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: var(--qa-titulo-altura) 76px;
+  grid-template-areas: "titulo" "foto";
+  align-items: stretch;
+  gap: var(--qa-separacao);
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--qa-raio);
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+}
+
+.qa-categorias-home .qa-cat-card::after {
+  content: none !important;
+}
+
+.qa-categorias-home .qa-cat-card::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--qa-titulo-altura) + var(--qa-separacao)) 0 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--qa-vermelho-categoria);
+  opacity: 1;
+  transition: top 260ms cubic-bezier(.2,.7,.25,1);
+}
+
+.qa-categorias-home .qa-cat-card span {
+  grid-area: titulo;
+  display: grid;
+  place-items: center;
+  padding: 4px 8px;
+  border-radius: var(--qa-raio);
+  background: #242125;
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.14;
+  text-align: center;
+  white-space: normal;
+  transition: background-color 200ms ease;
+}
+
+.qa-categorias-home .qa-cat-img {
+  grid-area: foto;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 4px;
+  border-radius: inherit;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  mix-blend-mode: normal;
+}
+
+.qa-categorias-home .qa-cat-img img {
+  display: block;
+  box-sizing: border-box;
+  width: min(100%, 96px);
+  height: 68px;
+  padding: 3px;
+  border-radius: 17px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.qa-categorias-home .qa-cat-card:is(:hover, :focus-visible) {
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+}
+
+.qa-categorias-home .qa-cat-card:is(:hover, :focus-visible)::before {
+  top: 0;
+}
+
+.qa-categorias-home .qa-cat-card:is(:hover, :focus-visible) span {
+  background-color: transparent;
+}
+
+.qa-categorias-home .qa-cat-card:is(:hover, :focus-visible) .qa-cat-img {
+  transform: none;
+}
+
+.qa-categorias-home .qa-cat-card:focus-visible {
+  outline: 2px solid #9e0814;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qa-categorias-home .qa-cat-card::before,
+  .qa-categorias-home .qa-cat-card span {
+    transition: none;
+  }
+}
 
 
 
