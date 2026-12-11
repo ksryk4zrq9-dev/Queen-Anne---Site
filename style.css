@@ -7343,3 +7343,52 @@ body.pagina-termos-premium{
   width: min(100%, 148px);
   height: 108px;
 }
+
+/* Degradê sobe mais devagar */
+.qa-categorias-home .qa-cat-card::before {
+  transition: top 520ms cubic-bezier(.22, .65, .30, 1);
+}
+
+.qa-categorias-home .qa-cat-card span {
+  transition: background-color 440ms ease;
+}
+
+/* A foto cresce suavemente e sobe alguns pixels */
+.qa-categorias-home .qa-cat-img img {
+  transition: transform 520ms cubic-bezier(.22, .65, .30, 1);
+}
+
+.qa-categorias-home .qa-cat-card:is(:hover, :focus-visible) .qa-cat-img img {
+  transform: translateY(-4px) scale(1.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qa-categorias-home .qa-cat-card::before,
+  .qa-categorias-home .qa-cat-card span,
+  .qa-categorias-home .qa-cat-img img {
+    transition: none;
+  }
+}
+/* Deixa a foto ultrapassar a borda do fundo vermelho */
+.qa-categorias-home .qa-cat-img {
+  overflow: visible;
+}
+
+.qa-categorias-home .qa-cat-img img {
+  width: min(100%, 160px);
+  height: 108px;
+  transform: translateY(-7px) scale(1.28);
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.25));
+  transition: transform 520ms cubic-bezier(.22, .65, .30, 1);
+}
+
+/* Cresce mais um pouco ao passar o mouse */
+.qa-categorias-home .qa-cat-card:is(:hover, :focus-visible) .qa-cat-img img {
+  transform: translateY(-10px) scale(1.40);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qa-categorias-home .qa-cat-img img {
+    transition: none;
+  }
+}
