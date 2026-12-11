@@ -7306,4 +7306,27 @@ body.pagina-termos-premium{
   content: url("./qa-categorias-fotos/outros.png");
 }
 
+/* Encosta a faixa de categorias no banner da página inicial */
+.banner:has(+ .qa-categorias-home) {
+  margin-bottom: 0 !important;
+}
 
+.banner + .qa-categorias-home {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.qa-categorias-home .qa-cat-card span {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* Dá um pouco mais de espaço para as fotos */
+.qa-categorias-home .qa-cat-card {
+  grid-template-rows: var(--qa-titulo-altura, 46px) 86px;
+}
+
+.qa-categorias-home .qa-cat-img img {
+  width: min(100%, 116px);
+  height: 78px;
+}
