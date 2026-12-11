@@ -7014,5 +7014,123 @@ body.pagina-termos-premium{
   color: #e00000;
 }
 
+/* Queen Anne: cole este bloco no final do style.css atual. */
+.qa-categorias-home {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.qa-categorias-home .qa-cat-card {
+  position: relative;
+  isolation: isolate;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(44px, auto) 86px;
+  grid-template-areas: "titulo" "foto";
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 13px;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+}
+
+.qa-categorias-home .qa-cat-card::after {
+  content: none !important;
+}
+
+/* O fundo por trás das duas partes preenche o vão no destaque. */
+.qa-categorias-home .qa-cat-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(160deg, #cf131d, #930008);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.qa-categorias-home .qa-cat-card span {
+  display: grid;
+  grid-area: titulo;
+  place-items: center;
+  width: 100%;
+  padding: 8px 6px;
+  color: #fff;
+  background: #242125;
+  border-radius: 13px;
+  font-size: clamp(.85rem, 1.15vw, 1.05rem);
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  transition: background-color 180ms ease;
+}
+
+.qa-categorias-home .qa-cat-img {
+  display: grid;
+  grid-area: foto;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #ebe6e6;
+  mix-blend-mode: normal;
+  transition: transform 180ms ease;
+}
+
+.qa-categorias-home .qa-cat-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 76px;
+  object-fit: contain;
+}
+
+.qa-categorias-home .qa-cat-card:is(:hover, :focus-visible)::before {
+  opacity: 1;
+}
+
+.qa-categorias-home .qa-cat-card:is(:hover, :focus-visible) span {
+  background-color: transparent;
+}
+
+.qa-categorias-home .qa-cat-card:is(:hover, :focus-visible) .qa-cat-img {
+  transform: scale(.92);
+}
+
+.qa-categorias-home .qa-cat-card:focus-visible {
+  outline: 2px solid #a9000c;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .qa-categorias-home {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qa-categorias-home .qa-cat-card::before,
+  .qa-categorias-home .qa-cat-card span,
+  .qa-categorias-home .qa-cat-img {
+    transition: none;
+  }
+}
+
 
 
