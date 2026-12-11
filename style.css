@@ -7457,3 +7457,27 @@ body.pagina-termos-premium{
     transition-duration: 300ms;
   }
 }
+/* Foto da Queen Anne no rodapé */
+.footer-qa > .qa-footer-modelo {
+  display: block;
+  width: min(200px, 55vw);
+  height: auto;
+  margin: 16px 0 0 auto;
+  pointer-events: none;
+}
+
+@media (min-width: 1440px) {
+  .footer-qa:has(> .qa-footer-modelo) {
+    position: relative;
+    box-sizing: border-box;
+    padding-right: clamp(230px, 16vw, 300px) !important;
+  }
+
+  .footer-qa > .qa-footer-modelo {
+    position: absolute;
+    right: 8px;
+    bottom: 0;
+    width: clamp(210px, 15vw, 280px);
+    margin: 0;
+  }
+}
