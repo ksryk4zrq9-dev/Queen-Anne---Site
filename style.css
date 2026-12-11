@@ -7330,3 +7330,16 @@ body.pagina-termos-premium{
   width: min(100%, 116px);
   height: 78px;
 }
+/* Categorias com faixas mais altas e fotos maiores */
+.qa-categorias-home {
+  --qa-titulo-altura: 58px;
+}
+
+.qa-categorias-home .qa-cat-card {
+  grid-template-rows: var(--qa-titulo-altura) 116px;
+}
+
+.qa-categorias-home .qa-cat-img img {
+  width: min(100%, 148px);
+  height: 108px;
+}
