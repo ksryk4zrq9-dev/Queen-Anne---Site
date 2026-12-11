@@ -7425,3 +7425,30 @@ body.pagina-termos-premium{
 .qa-categorias-home .qa-cat-card:is(:hover, :focus-visible) .qa-cat-img img {
   transform: translateY(-4px) scale(1.68);
 }
+/* Mantém a faixa preta atrás do degradê e do texto */
+.qa-categorias-home .qa-cat-card > span {
+  position: relative;
+  background: transparent !important;
+}
+
+.qa-categorias-home .qa-cat-card > span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #242125;
+  border-radius: 0 0 var(--qa-raio, 24px) var(--qa-raio, 24px);
+  pointer-events: none;
+}
+
+/* O degradê sobe por cima da faixa preta, com opacidade total */
+.qa-categorias-home .qa-cat-card::before {
+  z-index: -1;
+  opacity: 1;
+}
+
+.qa-categorias-home .qa-cat-card:is(:hover, :focus-visible)::before {
+  top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
