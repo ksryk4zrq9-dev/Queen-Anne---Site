@@ -7260,5 +7260,50 @@ body.pagina-termos-premium{
   }
 }
 
+/* Cole ao final de style.css, na raiz do site. */
+.qa-categorias-home .qa-cat-img,
+.qa-categorias-home .qa-cat-img img {
+  background: transparent;
+}
+
+.qa-categorias-home .qa-cat-img img[src$="/imgps5.jpg"] {
+  content: url("./qa-categorias-fotos/games.png");
+}
+
+.qa-categorias-home .qa-cat-img img[src$="/iphone-17pro.jpg"] {
+  content: url("./qa-categorias-fotos/smartphones.png");
+}
+
+.qa-categorias-home .qa-cat-img img[src$="/rx9060xt.jpg"] {
+  content: url("./qa-categorias-fotos/informatica.png");
+}
+
+.qa-categorias-home .qa-cat-img img[src$="/fire-tv.jpg"] {
+  content: url("./qa-categorias-fotos/eletronicos.png");
+}
+
+.qa-categorias-home .qa-cat-img img[src$="/airfryer-rca-5l.jpg"] {
+  content: url("./qa-categorias-fotos/casa-e-cozinha.png");
+}
+
+.qa-categorias-home .qa-cat-img img[src$="/secador-mondial.jpg"] {
+  content: url("./qa-categorias-fotos/beleza.png");
+}
+
+.qa-categorias-home .qa-cat-img img[src$="/chanel-allure.jpg"] {
+  content: url("./qa-categorias-fotos/perfumes.png");
+}
+
+.qa-categorias-home .qa-cat-img img[src$="/esmerilhadeira-dewalt.jpg"] {
+  content: url("./qa-categorias-fotos/ferramentas.png");
+}
+
+.qa-categorias-home .qa-cat-img img[src$="/carretilha-marine-sports-venator-acx-shil-esquerda-8-3-1.jpg"] {
+  content: url("./qa-categorias-fotos/pesca.png");
+}
+
+.qa-categorias-home .qa-cat-img img[src$="/calc-casio-fx-570lacw-w-dt-nao-informada.jpg"] {
+  content: url("./qa-categorias-fotos/outros.png");
+}
 
 
