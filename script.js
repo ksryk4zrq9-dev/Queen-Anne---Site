@@ -398,6 +398,7 @@ atualizarContadorCarrinho();
 
 // ===== BANNER HOME =====
 const banners = [
+  "Imgparte3/Banner%20site.png",
   "img/banner1.jpg",
   "img/banner2.jpg",
   "img/banner3.jpg",
