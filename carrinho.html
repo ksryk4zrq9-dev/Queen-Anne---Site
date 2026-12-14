@@ -119,6 +119,8 @@
 </div>
 
 <script src="cliente-storage.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="./js/supabase-api.js"></script>
 
 <script>
 let carrinho = QAStorage.obterCarrinho();
@@ -130,23 +132,47 @@ let carrinho = QAStorage.obterCarrinho();
 
   QAStorage.salvarCarrinho(carrinho);
 
+  let precosAtuais = new Map();
+
+  function chaveCarrinho(item) {
+    return item.numero_cadastro != null || item.produto_chave
+      ? "v" + Number(item.numero_cadastro ?? item.id)
+      : "p" + Number(item.id);
+  }
+
+  async function consultarPrecosCarrinho() {
+    if (!carrinho.length) return;
+    const ids = [...new Set(carrinho.map(chaveCarrinho))];
+    const codigos = prefixo => ids.filter(id => id.startsWith(prefixo)).map(id => Number(id.slice(1))).filter(id => Number.isSafeInteger(id) && id > 0);
+    const [produtos, variantes] = await Promise.all([
+      QAOfertas.consultar("produto", codigos("p")),
+      QAOfertas.consultar("variante", codigos("v")),
+      QAOfertas.carregar()
+    ]);
+    precosAtuais = new Map([
+      ...produtos.map(p => ["p" + p.id, Number(p.preco)]),
+      ...variantes.map(v => ["v" + v.numero_cadastro, Number(v.preco)])
+    ]);
+  }
+
   function agruparCarrinho() {
-    const agrupado = {};
-    carrinho.forEach(p => {
-      if (!agrupado[p.nome]) {
-        agrupado[p.nome] = { ...p, qtd: 1 };
-      } else {
-        agrupado[p.nome].qtd++;
-      }
+    const agrupado = new Map();
+    carrinho.forEach((p, indice) => {
+      const chaveProduto = chaveCarrinho(p);
+      const chave = /NaN$/.test(chaveProduto) ? "antigo" + indice : chaveProduto;
+      const normal = precosAtuais.get(chave);
+      const preco = QAOfertas.preco(chave.startsWith("v") ? "variante" : "produto", chave.slice(1), normal);
+      if (!agrupado.has(chave)) agrupado.set(chave, { ...p, indice, preco, qtd: 0 });
+      agrupado.get(chave).qtd++;
     });
-    return agrupado;
+    return [...agrupado.values()];
   }
 
   function renderCarrinho() {
     const div = document.getElementById("itens");
     div.innerHTML = "";
 
-    const produtos = Object.values(agruparCarrinho()).sort((a,b) => a.nome.localeCompare(b.nome));
+    const produtos = agruparCarrinho().sort((a,b) => a.nome.localeCompare(b.nome));
 
     let total = 0;
     let mensagem = "Olá, gostaria de finalizar a compra:%0A%0A";
@@ -155,8 +181,10 @@ let carrinho = QAStorage.obterCarrinho();
       div.innerHTML = `<div class="cart-empty">Seu carrinho está vazio.</div>`;
     }
 
+    const todosComPreco = produtos.every(p => Number.isFinite(p.preco));
     produtos.forEach(p => {
-      const subtotal = p.preco * p.qtd;
+      const subtotal = Number.isFinite(p.preco) ? p.preco * p.qtd : 0;
+      const precoVisivel = Number.isFinite(p.preco) ? `U$ ${p.preco.toFixed(2)}` : "Preço indisponível";
       total += subtotal;
 
       div.innerHTML += `
@@ -165,63 +193,69 @@ let carrinho = QAStorage.obterCarrinho();
             <img src="${p.imagem || 'img/placeholder.jpg'}" alt="${p.nome}">
             <div>
               <strong>${p.nome}</strong>
-              <span>U$ ${p.preco.toFixed(2)}</span>
+              <span>${precoVisivel}</span>
             </div>
           </div>
 
-          <div class="cart-price">U$ ${p.preco.toFixed(2)}</div>
+          <div class="cart-price">${precoVisivel}</div>
 
           <div class="cart-qty">
-            <button onclick="alterarQtd('${p.nome}', -1)">−</button>
+            <button onclick="alterarQtd(${p.indice}, -1)">−</button>
             <span>${p.qtd}</span>
-            <button onclick="alterarQtd('${p.nome}', 1)">+</button>
+            <button onclick="alterarQtd(${p.indice}, 1)">+</button>
           </div>
 
-          <div class="cart-subtotal">U$ ${subtotal.toFixed(2)}</div>
+          <div class="cart-subtotal">${Number.isFinite(p.preco) ? `U$ ${subtotal.toFixed(2)}` : "—"}</div>
 
-          <button class="cart-remove" onclick="removerProduto('${p.nome}')">🗑</button>
+          <button class="cart-remove" onclick="removerProduto(${p.indice})">🗑</button>
         </div>
       `;
 
       mensagem += `• ${p.nome} (${p.qtd}x) - U$ ${subtotal.toFixed(2)}%0A`;
     });
 
-    document.getElementById("subtotalResumo").innerText = "U$ " + total.toFixed(2);
-    document.getElementById("totalResumo").innerText = "U$ " + total.toFixed(2);
+    document.getElementById("subtotalResumo").innerText = todosComPreco ? "U$ " + total.toFixed(2) : "—";
+    document.getElementById("totalResumo").innerText = todosComPreco ? "U$ " + total.toFixed(2) : "—";
 
     mensagem += `%0ATotal: U$ ${total.toFixed(2)}`;
     window.mensagemFinal = mensagem;
   }
 
-  function alterarQtd(nome, delta) {
-    if (delta > 0) {
-      const prod = carrinho.find(p => p.nome === nome);
-      if (prod) carrinho.push(prod);
-    } else {
-      const index = carrinho.findIndex(p => p.nome === nome);
-      if (index > -1) carrinho.splice(index, 1);
-    }
-
+  function alterarQtd(indice, delta) {
+    const item = carrinho[indice];
+    if (!item) return;
+    if (delta > 0) carrinho.push(item);
+    else carrinho.splice(indice, 1);
     QAStorage.salvarCarrinho(carrinho);
     renderCarrinho();
   }
 
-function removerProduto(nome) {
-  carrinho = carrinho.filter(
-    produto => produto.nome !== nome
-  );
-
-  QAStorage.salvarCarrinho(carrinho);
-
-  renderCarrinho();
-}
-function finalizarWhatsApp() {
-  if (!Array.isArray(carrinho) || carrinho.length === 0) {
-    alert("Seu carrinho está vazio.");
-    return;
+  function removerProduto(indice) {
+    const item = carrinho[indice];
+    if (!item) return;
+    const chave = chaveCarrinho(item);
+    carrinho = carrinho.filter(p => /NaN$/.test(chave) ? p !== item : chaveCarrinho(p) !== chave);
+    QAStorage.salvarCarrinho(carrinho);
+    renderCarrinho();
   }
 
-  const produtosAgrupados = Object.values(agruparCarrinho());
+  async function finalizarWhatsApp() {
+    if (!carrinho.length) {
+      alert("Seu carrinho está vazio.");
+      return;
+    }
+    try {
+      await consultarPrecosCarrinho();
+    } catch (erro) {
+      alert("Não foi possível confirmar os preços agora. Tente novamente.");
+      return;
+    }
+    renderCarrinho();
+    const produtosAgrupados = agruparCarrinho();
+    if (!produtosAgrupados.length || produtosAgrupados.some(p => !Number.isFinite(p.preco))) {
+      alert("Há itens sem preço confirmado. Remova-os do carrinho e adicione novamente pelo catálogo, se disponíveis.");
+      return;
+    }
 
   let total = 0;
 
@@ -253,10 +287,25 @@ const numeroWhatsApp = "5544991898884";
   const linkWhatsApp =
     `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
 
-  window.open(linkWhatsApp, "_blank");
+  window.location.assign(linkWhatsApp);
 }
 // MOSTRA OS PRODUTOS QUANDO A PÁGINA ABRIR
-renderCarrinho();
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    await consultarPrecosCarrinho();
+  } catch (erro) {
+    console.warn("Não foi possível confirmar os preços do carrinho:", erro);
+  }
+  renderCarrinho();
+  QAOfertas.aoEncerrar(async () => {
+    try {
+      await consultarPrecosCarrinho();
+    } catch (erro) {
+      precosAtuais.clear();
+    }
+    renderCarrinho();
+  });
+});
 
 </script>
 
