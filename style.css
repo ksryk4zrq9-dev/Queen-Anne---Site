@@ -7481,3 +7481,97 @@ body.pagina-termos-premium{
     margin: 0;
   }
 }
+
+/* Layout responsivo da Queen Anne */
+.banner {
+  height: clamp(88px, 25vw, 580px) !important;
+}
+
+.banner .banner-img {
+  object-fit: contain !important;
+}
+
+.qa-categorias-home {
+  box-sizing: border-box;
+  grid-auto-columns: clamp(116px, 13vw, 150px);
+  scroll-snap-type: x proximity;
+}
+
+.qa-categorias-home .qa-cat-card {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 1400px) {
+  .qa-categorias-home {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1699px) {
+  .qa-categorias-home .qa-cat-img img {
+    width: min(88%, 148px);
+    transform: scale(1.16);
+  }
+
+  .qa-categorias-home .qa-cat-card:is(:hover, :focus-visible) .qa-cat-img img {
+    transform: translateY(-3px) scale(1.24);
+  }
+}
+
+@media (max-width: 900px) {
+  .qa-categorias-home {
+    --qa-titulo-altura: 44px;
+    --qa-separacao: 8px;
+  }
+
+  .qa-categorias-home .qa-cat-card {
+    grid-template-rows: var(--qa-titulo-altura) 88px;
+  }
+
+  .qa-categorias-home .qa-cat-img img {
+    height: 76px;
+  }
+}
+
+.footer-container-qa {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.footer-container-qa > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1201px) and (max-width: 1699px) {
+  .footer-qa .footer-container-qa {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 1200px) {
+  .footer-qa .footer-container-qa {
+    width: 100% !important;
+    gap: clamp(12px, 2.4vw, 26px) !important;
+    padding: clamp(16px, 3vw, 28px) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .banner #prevBanner,
+  .banner #nextBanner {
+    width: 30px !important;
+    height: 44px !important;
+    font-size: 22px !important;
+  }
+
+  .cart-premium .cart-left,
+  .cart-premium .cart-summary,
+  .cart-premium .cart-produto > * {
+    min-width: 0;
+  }
+
+  .cart-premium .cart-produto {
+    overflow-wrap: anywhere;
+  }
+}
