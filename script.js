@@ -406,69 +406,55 @@ const banners = [
   "img/banner6.jpg"
 ];
 
-let bannerAtual = 0;
-let bannerTimer = null;
-let trocaBannerId = 0;
+const primeiraCamada = document.getElementById("bannerImgA");
+const segundaCamada = document.getElementById("bannerImgB");
 
-const bannerImgA = document.getElementById("bannerImgA");
-const bannerImgB = document.getElementById("bannerImgB");
-const bannerAntigo = document.getElementById("bannerImg");
-const btnPrev = document.getElementById("prevBanner");
-const btnNext = document.getElementById("nextBanner");
+if (primeiraCamada && segundaCamada) {
+  let indice = 0;
+  let timer;
+  let trocando = false;
+  let atual = primeiraCamada;
+  let seguinte = segundaCamada;
+  const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-function definirProporcaoBanner(destino, imagem) {
-  if (!imagem.naturalWidth || !imagem.naturalHeight) return;
-  const banner = destino.closest(".banner");
-  banner?.style.setProperty("--qa-banner-proporcao", `${imagem.naturalWidth} / ${imagem.naturalHeight}`);
-}
+  function programarTroca() {
+    clearTimeout(timer);
+    timer = setTimeout(() => trocarBanner(1), 5000);
+  }
 
-function trocarBanner(index) {
-  const destino = bannerImgA || bannerAntigo;
-  if (!destino) return;
+  async function trocarBanner(direcao) {
+    if (trocando) return;
+    trocando = true;
+    clearTimeout(timer);
+    indice = (indice + direcao + banners.length) % banners.length;
 
-  const pedido = ++trocaBannerId;
-  const previa = new Image();
-
-  previa.onload = async () => {
     try {
-      if (typeof previa.decode === "function") await previa.decode();
+      seguinte.src = banners[indice];
+      await seguinte.decode();
+      seguinte.classList.add("ativo", "entrando");
+
+      if (!movimentoReduzido.matches && seguinte.animate) {
+        await seguinte.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          { duration: 650, easing: "ease-in-out" }
+        ).finished;
+      }
+
+      atual.classList.remove("ativo");
+      seguinte.classList.remove("entrando");
+      [atual, seguinte] = [seguinte, atual];
     } catch {
-      return;
+      // Mantém o banner anterior caso o próximo arquivo falhe.
+      seguinte.classList.remove("ativo", "entrando");
+    } finally {
+      trocando = false;
+      programarTroca();
     }
-    if (pedido !== trocaBannerId || !previa.naturalWidth || !previa.naturalHeight) return;
-    definirProporcaoBanner(destino, previa);
-    destino.src = previa.src;
-  };
+  }
 
-  previa.src = banners[index];
-}
-
-function navegarBanner(direcao) {
-  bannerAtual = (bannerAtual + direcao + banners.length) % banners.length;
-  trocarBanner(bannerAtual);
-}
-
-function reiniciarBannerAutomatico() {
-  clearInterval(bannerTimer);
-  bannerTimer = setInterval(() => navegarBanner(1), 5000);
-}
-
-if (bannerImgA || bannerAntigo) {
-  const imagemInicial = bannerImgA || bannerAntigo;
-  if (imagemInicial.complete) definirProporcaoBanner(imagemInicial, imagemInicial);
-  else imagemInicial.addEventListener("load", () => definirProporcaoBanner(imagemInicial, imagemInicial), { once: true });
-  bannerImgA?.classList.add("ativo");
-  bannerImgB?.classList.remove("ativo");
-  if (bannerImgB) bannerImgB.hidden = true;
-  btnNext?.addEventListener("click", () => {
-    navegarBanner(1);
-    reiniciarBannerAutomatico();
-  });
-  btnPrev?.addEventListener("click", () => {
-    navegarBanner(-1);
-    reiniciarBannerAutomatico();
-  });
-  reiniciarBannerAutomatico();
+  document.getElementById("prevBanner")?.addEventListener("click", () => trocarBanner(-1));
+  document.getElementById("nextBanner")?.addEventListener("click", () => trocarBanner(1));
+  programarTroca();
 }
 
 
