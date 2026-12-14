@@ -257,6 +257,7 @@ async function loadProduct() {
       return;
     }
 
+    const precoCatalogo = Number(p.preco);
     const semEstoque = p.estoque === 0 || p.estoque === "0";
 
     const produtoCompleto =
@@ -275,7 +276,7 @@ async function loadProduct() {
       id: Number(p.id),
 
       preco:
-        Number(p.preco) || 0,
+        precoCatalogo || 0,
 
       images: [
         p.imagem ||
@@ -306,10 +307,13 @@ async function loadProduct() {
     const priceEl =
       document.getElementById("pdpPrice");
 
-    if (priceEl) {
-      priceEl.textContent =
-        money(p.preco);
+    function atualizarPrecoOferta() {
+      if (priceEl) priceEl.textContent = money(QAOfertas.preco("produto", id, p.preco));
     }
+
+    await QAOfertas.carregar().catch(console.warn);
+    atualizarPrecoOferta();
+    QAOfertas.aoEncerrar(atualizarPrecoOferta);
 
     if (priceEl && semEstoque) {
       const aviso = document.createElement("p");
@@ -463,13 +467,14 @@ async function loadProduct() {
       );
 
     if (btnWhats) {
-      const mensagem =
-        encodeURIComponent(
-          `Olá! Tenho interesse no produto: ${p.nome} - U$ ${Number(p.preco).toFixed(2)}`
-        );
-
-      btnWhats.href =
-        `https://wa.me/595987374159?text=${mensagem}`;
+      function atualizarLinkWhatsApp() {
+        const preco = QAOfertas.preco("produto", id, p.preco);
+        const mensagem = encodeURIComponent(`Olá! Tenho interesse no produto: ${p.nome} - ${money(preco)}`);
+        btnWhats.href = `https://wa.me/595987374159?text=${mensagem}`;
+      }
+      atualizarLinkWhatsApp();
+      btnWhats.addEventListener("click", atualizarLinkWhatsApp);
+      QAOfertas.aoEncerrar(atualizarLinkWhatsApp);
     }
 
     // ===== IMAGENS =====
