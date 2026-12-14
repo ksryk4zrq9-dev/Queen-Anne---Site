@@ -10,6 +10,16 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
+.produtos-slider .qa-promocao-titulo {
+  margin: 0;
+  padding: 8px 16px 4px;
+  color: #b70000;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+}
+
 
 
 .destaque-item {
@@ -167,7 +177,8 @@
 
 
 
-<section class="produtos-slider" hidden aria-label="Ofertas da semana">
+<section class="produtos-slider" hidden aria-labelledby="promocao-da-semana">
+  <h2 class="qa-promocao-titulo" id="promocao-da-semana">Promoção da semana</h2>
   <div class="linha linha-esq" id="linha1"></div>
   <div class="linha linha-dir" id="linha2"></div>
 </section>
