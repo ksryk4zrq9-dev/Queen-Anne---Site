@@ -75,6 +75,7 @@ if (!document.querySelector('script[src$="analytics-site.js"]')) {
 }
 
 document.addEventListener("DOMContentLoaded", async function () {
+  const vitrinePronta = montarSlider();
   // ===== CARREGAR HEADER E FOOTER =====
   const headerEl = document.getElementById("header");
   const footerEl = document.getElementById("footer");
@@ -241,7 +242,12 @@ if (
 }
 
 carregarProdutosParaVoce();
-montarSlider();
+
+const recomendacoes = document.getElementById("recomendacoes-home");
+if (recomendacoes) {
+  await vitrinePronta;
+  recomendacoes.hidden = !document.getElementById("produtosParaVoce")?.childElementCount;
+}
 }
 
 const paginaAtual =
