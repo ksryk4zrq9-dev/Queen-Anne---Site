@@ -539,7 +539,7 @@ button:hover,
   background:rgba(0,0,0,.8);
 }
 .banner-img.ativo{
-  opacity:1 !important;
+  opacity:1;
   visibility:visible !important;
   z-index:2 !important;
 }
@@ -5774,7 +5774,7 @@ body::before{
   object-position:center center !important;
   display:block !important;
 
-  opacity:0 !important;
+  opacity:0;
   visibility:hidden !important;
   z-index:1 !important;
 
@@ -5792,7 +5792,7 @@ body::before{
 }
 
 .banner-img.ativo{
-  opacity:1 !important;
+  opacity:1;
   visibility:visible !important;
   z-index:2 !important;
 }
@@ -7576,17 +7576,31 @@ body.pagina-termos-premium{
   }
 }
 
-/* Correções da home: proporção dos banners e cartões da vitrine */
+/* O quadro reserva o mesmo espaço para todos os banners em cada tela. */
 .banner {
-  height: auto !important;
-  aspect-ratio: var(--qa-banner-proporcao, 4 / 1);
+  height: clamp(88px, 25vw, 580px) !important;
 }
 
 .banner .banner-img {
   object-fit: contain !important;
+}
+
+.banner-fade .banner-img {
+  opacity: 0;
+  visibility: hidden !important;
   transition: none !important;
 }
 
+.banner-fade .banner-img.ativo {
+  opacity: 1;
+  visibility: visible !important;
+}
+
+.banner-fade .banner-img.entrando {
+  z-index: 3 !important;
+}
+
+/* Cartões da vitrine */
 .produtos-slider .linha {
   padding: 20px;
 }
