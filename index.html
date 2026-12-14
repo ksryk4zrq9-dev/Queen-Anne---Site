@@ -16,19 +16,24 @@
 }
 
 .produtos-slider .qa-promocao-titulo {
-  box-sizing: border-box;
-  width: fit-content;
-  max-width: calc(100% - 32px);
-  margin: 0 16px;
-  padding: 9px clamp(32px, 4vw, 56px) 10px 16px;
-  border-radius: 12px 0 0 12px;
-  background: linear-gradient(180deg, #d90710, #a90007);
-  color: #fff;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
-  font-size: clamp(1.125rem, 2.4vw, 2rem);
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 24px);
+  margin: 0;
+  padding: 8px 16px 4px;
+  color: #161616;
+  font-size: clamp(1.125rem, 2.5vw, 2rem);
   font-weight: 800;
   line-height: 1.2;
   text-align: left;
+}
+
+.produtos-slider .qa-promocao-titulo::after {
+  content: "";
+  flex: 1 1 32px;
+  min-width: 20px;
+  height: 3px;
+  background: #ba0009;
 }
 
 
