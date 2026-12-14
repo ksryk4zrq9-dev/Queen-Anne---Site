@@ -46,6 +46,21 @@
       "tipo": "variante",
       "codigo": 10853506,
       "preco": 7.5
+    },
+    {
+      "tipo": "variante",
+      "codigo": 1254067,
+      "preco": 25.5
+    },
+    {
+      "tipo": "variante",
+      "codigo": 1251483,
+      "preco": 15.5
+    },
+    {
+      "tipo": "variante",
+      "codigo": 10862219,
+      "preco": 1020
     }
   ]
 }
