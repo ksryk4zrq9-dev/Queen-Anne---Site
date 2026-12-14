@@ -16,6 +16,36 @@
       "tipo": "produto",
       "codigo": 7,
       "preco": 17.5
+    },
+    {
+      "tipo": "variante",
+      "codigo": 10854957,
+      "preco": 119
+    },
+    {
+      "tipo": "variante",
+      "codigo": 10865364,
+      "preco": 205
+    },
+    {
+      "tipo": "variante",
+      "codigo": 10866029,
+      "preco": 153
+    },
+    {
+      "tipo": "variante",
+      "codigo": 10864066,
+      "preco": 26
+    },
+    {
+      "tipo": "variante",
+      "codigo": 10851786,
+      "preco": 8.5
+    },
+    {
+      "tipo": "variante",
+      "codigo": 10853506,
+      "preco": 7.5
     }
   ]
 }
