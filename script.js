@@ -407,93 +407,59 @@ const banners = [
 ];
 
 let bannerAtual = 0;
-let usandoBannerA = true;
 let bannerTimer = null;
+let trocaBannerId = 0;
 
 const bannerImgA = document.getElementById("bannerImgA");
 const bannerImgB = document.getElementById("bannerImgB");
 const bannerAntigo = document.getElementById("bannerImg");
-
 const btnPrev = document.getElementById("prevBanner");
 const btnNext = document.getElementById("nextBanner");
 
 function trocarBanner(index) {
-  if (bannerImgA && bannerImgB) {
-    const imgAtual = usandoBannerA ? bannerImgA : bannerImgB;
-    const imgProxima = usandoBannerA ? bannerImgB : bannerImgA;
+  const destino = bannerImgA || bannerAntigo;
+  if (!destino) return;
 
-    imgProxima.classList.remove("ativo");
+  const pedido = ++trocaBannerId;
+  const previa = new Image();
 
-    const aplicarTroca = () => {
-      requestAnimationFrame(() => {
-        imgProxima.classList.add("ativo");
-        imgAtual.classList.remove("ativo");
-        usandoBannerA = !usandoBannerA;
-      });
-    };
-
-    imgProxima.onload = aplicarTroca;
-    imgProxima.onerror = aplicarTroca;
-
-    imgProxima.src = banners[index];
-
-    if (imgProxima.complete) {
-      aplicarTroca();
+  previa.onload = async () => {
+    try {
+      if (typeof previa.decode === "function") await previa.decode();
+    } catch {
+      return;
     }
+    if (pedido === trocaBannerId) destino.src = previa.src;
+  };
 
-    return;
-  }
-
-  if (bannerAntigo) {
-    bannerAntigo.src = banners[index];
-  }
+  previa.src = banners[index];
 }
 
-function proximoBanner() {
-  bannerAtual = (bannerAtual + 1) % banners.length;
-  trocarBanner(bannerAtual);
-}
-
-function bannerAnterior() {
-  bannerAtual = (bannerAtual - 1 + banners.length) % banners.length;
+function navegarBanner(direcao) {
+  bannerAtual = (bannerAtual + direcao + banners.length) % banners.length;
   trocarBanner(bannerAtual);
 }
 
 function reiniciarBannerAutomatico() {
-  if (bannerTimer) {
-    clearInterval(bannerTimer);
-  }
-
+  clearInterval(bannerTimer);
+  bannerTimer = setInterval(() => navegarBanner(1), 5000);
 }
 
-if (btnNext) {
-  btnNext.onclick = () => {
-    proximoBanner();
+if (bannerImgA || bannerAntigo) {
+  bannerImgA?.classList.add("ativo");
+  bannerImgB?.classList.remove("ativo");
+  if (bannerImgB) bannerImgB.hidden = true;
+  btnNext?.addEventListener("click", () => {
+    navegarBanner(1);
     reiniciarBannerAutomatico();
-  };
-}
-
-if (btnPrev) {
-  btnPrev.onclick = () => {
-    bannerAnterior();
+  });
+  btnPrev?.addEventListener("click", () => {
+    navegarBanner(-1);
     reiniciarBannerAutomatico();
-  };
+  });
+  reiniciarBannerAutomatico();
 }
 
-if (bannerImgA) {
-  bannerImgA.src = banners[0];
-  bannerImgA.classList.add("ativo");
-}
-
-if (bannerImgB) {
-  bannerImgB.src = banners[0];
-  bannerImgB.classList.remove("ativo");
-}
-
-reiniciarBannerAutomatico();
-
-// Troca automática
-setInterval(proximoBanner, 5000);
 
  function criarCardProduto(p, prioridade = false) {
   const link =
