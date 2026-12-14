@@ -416,6 +416,12 @@ const bannerAntigo = document.getElementById("bannerImg");
 const btnPrev = document.getElementById("prevBanner");
 const btnNext = document.getElementById("nextBanner");
 
+function definirProporcaoBanner(destino, imagem) {
+  if (!imagem.naturalWidth || !imagem.naturalHeight) return;
+  const banner = destino.closest(".banner");
+  banner?.style.setProperty("--qa-banner-proporcao", `${imagem.naturalWidth} / ${imagem.naturalHeight}`);
+}
+
 function trocarBanner(index) {
   const destino = bannerImgA || bannerAntigo;
   if (!destino) return;
@@ -429,7 +435,9 @@ function trocarBanner(index) {
     } catch {
       return;
     }
-    if (pedido === trocaBannerId) destino.src = previa.src;
+    if (pedido !== trocaBannerId || !previa.naturalWidth || !previa.naturalHeight) return;
+    definirProporcaoBanner(destino, previa);
+    destino.src = previa.src;
   };
 
   previa.src = banners[index];
@@ -446,6 +454,9 @@ function reiniciarBannerAutomatico() {
 }
 
 if (bannerImgA || bannerAntigo) {
+  const imagemInicial = bannerImgA || bannerAntigo;
+  if (imagemInicial.complete) definirProporcaoBanner(imagemInicial, imagemInicial);
+  else imagemInicial.addEventListener("load", () => definirProporcaoBanner(imagemInicial, imagemInicial), { once: true });
   bannerImgA?.classList.add("ativo");
   bannerImgB?.classList.remove("ativo");
   if (bannerImgB) bannerImgB.hidden = true;
