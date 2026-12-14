@@ -45,10 +45,12 @@
     }
   }
 
+  const precoVariante = variante => QAOfertas.preco("variante", variante.numero_cadastro, variante.preco);
+
   function atualizarVariante(variante) {
     varianteSelecionada = variante;
     atualizarImagem(variante);
-    document.getElementById("pdpPrice").textContent = money(variante.preco);
+    document.getElementById("pdpPrice").textContent = money(precoVariante(variante));
 
     const specs = document.getElementById("pdpSpecsResumo");
     if (specs) {
@@ -71,7 +73,7 @@
       specs.innerHTML = `<h3>Especificações</h3>${linhas.map(([nome, valor]) => `<div><strong>${escapar(nome)}</strong><span>${escapar(valor)}</span></div>`).join("")}`;
     }
 
-    const mensagem = encodeURIComponent(`Olá! Tenho interesse no produto: ${variante.nome} - ${money(variante.preco)}`);
+    const mensagem = encodeURIComponent(`Olá! Tenho interesse no produto: ${variante.nome} - ${money(precoVariante(variante))}`);
     document.getElementById("btnWhats").href = `https://wa.me/595987374159?text=${mensagem}`;
   }
 
@@ -83,7 +85,7 @@
     area.innerHTML = `
       <label for="seletorVariante">Escolha a opção</label>
       <select id="seletorVariante">
-        ${produto.variantes.map((variante, indice) => `<option value="${indice}">${escapar(rotuloVariante(variante))} — ${money(variante.preco)}</option>`).join("")}
+        ${produto.variantes.map((variante, indice) => `<option value="${indice}">${escapar(rotuloVariante(variante))} — ${money(precoVariante(variante))}</option>`).join("")}
       </select>
     `;
     document.querySelector(".pdp-price-row")?.insertAdjacentElement("beforebegin", area);
@@ -132,8 +134,22 @@
 };
       document.getElementById("pdpThumbs").innerHTML = `<button class="pdp-thumb active" type="button"><img src="${escapar(imagem)}" alt="${escapar(produto.nome)}" onerror="this.onerror=null;this.src='img/placeholder.jpg'"></button>`;
 
+      await QAOfertas.carregar().catch(console.warn);
+      const codigo = new URLSearchParams(location.search).get("variante");
+      const indice = produto.variantes.findIndex(opcao => String(opcao.numero_cadastro) === codigo);
       renderizarSeletor();
-      atualizarVariante(produto.variantes[0]);
+      const seletor = document.getElementById("seletorVariante");
+      if (seletor) seletor.value = String(Math.max(indice, 0));
+      atualizarVariante(produto.variantes[Math.max(indice, 0)]);
+      QAOfertas.aoEncerrar(() => {
+        if (seletor) {
+          produto.variantes.forEach((variante, i) => {
+            seletor.options[i].textContent = `${rotuloVariante(variante)} — ${money(precoVariante(variante))}`;
+          });
+        }
+        atualizarVariante(varianteSelecionada);
+      });
+      document.getElementById("btnWhats").addEventListener("click", () => atualizarVariante(varianteSelecionada));
 
       document.getElementById("btnAddCart").onclick = () => {
         const carrinho = QAStorage.obterCarrinho();
