@@ -1,0 +1,21 @@
+{
+  "inicio": "2026-12-12T00:00:00-03:00",
+  "fim": "2026-12-19T00:00:00-03:00",
+  "produtos": [
+    {
+      "tipo": "variante",
+      "codigo": 10855696,
+      "preco": 418
+    },
+    {
+      "tipo": "produto",
+      "codigo": 51,
+      "preco": 17
+    },
+    {
+      "tipo": "produto",
+      "codigo": 7,
+      "preco": 17.5
+    }
+  ]
+}
