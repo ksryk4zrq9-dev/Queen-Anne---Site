@@ -544,7 +544,9 @@ async function montarSlider() {
 
     const animar = lista.length >= 8 && !matchMedia("(prefers-reduced-motion: reduce)").matches;
     linhas.forEach((linha, indice) => {
-      const itens = lista.filter((_, i) => i % linhas.length === indice);
+      const itens = lista.length < 8
+  ? (indice === 0 ? lista : [])
+  : lista.filter((_, i) => i % linhas.length === indice);
       if (!itens.length) {
         linha.style.display = "none";
         return;
