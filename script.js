@@ -1,3 +1,52 @@
+window.QAOfertas = (() => {
+  let campanha;
+  const hora = valor => typeof valor === "string" ? Date.parse(valor) : NaN;
+
+  async function carregar() {
+    const resposta = await fetch("/oferta-da-semana.json", { cache: "no-cache" });
+    if (!resposta.ok) throw new Error("Não foi possível consultar as ofertas.");
+    campanha = await resposta.json();
+    return vigentes();
+  }
+
+  function vigentes() {
+    const agora = Date.now();
+    if (!campanha || !(hora(campanha.inicio) <= agora && agora < hora(campanha.fim))) return [];
+    return (Array.isArray(campanha.produtos) ? campanha.produtos : []).filter(item => item &&
+      (item.tipo === "produto" || item.tipo === "variante") &&
+      Number.isSafeInteger(item.codigo) && item.codigo > 0 &&
+      (item.preco === null || (Number.isFinite(item.preco) && item.preco > 0)));
+  }
+
+  function preco(tipo, codigo, normal) {
+    const oferta = vigentes().find(item => item.tipo === tipo && item.codigo === Number(codigo));
+    return oferta?.preco ?? Number(normal);
+  }
+
+  function aoEncerrar(callback) {
+    const restante = hora(campanha?.fim) - Date.now();
+    if (restante > 0) setTimeout(() => {
+      if (hora(campanha?.fim) <= Date.now()) callback();
+      else aoEncerrar(callback);
+    }, Math.min(restante, 2147483647));
+  }
+
+  async function consultar(tipo, codigos) {
+    if (!codigos.length) return [];
+    const variante = tipo === "variante";
+    const chave = variante ? "numero_cadastro" : "id";
+    const { data, error } = await window.supabaseClient
+      .from(variante ? "catalogo_variantes" : "produtos")
+      .select(variante ? "numero_cadastro,produto_chave,nome,imagem,preco" : "id,nome,imagem,preco")
+      .eq("ativo", true)
+      .in(chave, codigos);
+    if (error) throw error;
+    return data;
+  }
+
+  return { carregar, vigentes, preco, aoEncerrar, consultar };
+})();
+
 function obterClienteLogado() {
   try {
     return JSON.parse(localStorage.getItem("qa_cliente_logado")) || null;
@@ -445,13 +494,10 @@ reiniciarBannerAutomatico();
 
 // Troca automática
 setInterval(proximoBanner, 5000);
-  function embaralhar(lista) {
-    return [...lista].sort(() => Math.random() - 0.5);
-  }
 
  function criarCardProduto(p, prioridade = false) {
   const link =
-    `produto.html?id=${p.id}`;
+    p.url || `produto.html?id=${p.id}`;
 
   const imagem =
     p.images?.[0] ||
@@ -502,63 +548,54 @@ setInterval(proximoBanner, 5000);
   `;
 }
 
-const linha1 = document.getElementById("linha1");
-const linha2 = document.getElementById("linha2");
+async function montarSlider() {
+  const linhas = ["linha1", "linha2"].map(id => document.getElementById(id));
+  if (linhas.some(linha => !linha)) return;
+  const vitrine = linhas[0].closest(".produtos-slider");
+  try {
+    const ofertas = await QAOfertas.carregar();
+    if (!ofertas.length) return;
+    const codigos = tipo => ofertas.filter(item => item.tipo === tipo).map(item => item.codigo);
+    const [produtosBase, variantes] = await Promise.all([
+      QAOfertas.consultar("produto", codigos("produto")),
+      QAOfertas.consultar("variante", codigos("variante"))
+    ]);
+    const produtosPorId = new Map(produtosBase.map(item => [Number(item.id), item]));
+    const variantesPorCodigo = new Map(variantes.map(item => [Number(item.numero_cadastro), item]));
+    const lista = QAOfertas.vigentes().flatMap(oferta => {
+      const variante = oferta.tipo === "variante";
+      const cadastro = (variante ? variantesPorCodigo : produtosPorId).get(oferta.codigo);
+      if (!cadastro) return [];
+      return [{
+        ...cadastro,
+        preco: QAOfertas.preco(oferta.tipo, oferta.codigo, cadastro.preco),
+        url: variante
+          ? `produto.html?produto=${encodeURIComponent(cadastro.produto_chave)}&variante=${oferta.codigo}`
+          : `produto.html?id=${oferta.codigo}`
+      }];
+    });
+    if (!lista.length) return;
 
- function montarSlider() {
-  const linha1 =
-    document.getElementById("linha1");
-
-  const linha2 =
-    document.getElementById("linha2");
-
-  if (!linha1 || !linha2) {
-    return;
+    const animar = lista.length >= 8 && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    linhas.forEach((linha, indice) => {
+      const itens = lista.filter((_, i) => i % linhas.length === indice);
+      if (!itens.length) {
+        linha.style.display = "none";
+        return;
+      }
+      if (!animar) linha.style.animation = "none";
+      const faixa = animar ? Array.from({ length: Math.ceil(12 / itens.length) }, () => itens).flat() : itens;
+      const cards = faixa.map((item, i) => criarCardProduto(item, i < 4)).join("");
+      linha.innerHTML = animar ? cards + cards : cards;
+    });
+    if (!animar) vitrine.style.overflowX = "auto";
+    vitrine.hidden = false;
+    QAOfertas.aoEncerrar(() => { vitrine.hidden = true; });
+  } catch (erro) {
+    console.error("Não foi possível carregar as ofertas da semana:", erro);
   }
-
-  linha1.innerHTML = "";
-  linha2.innerHTML = "";
-
-  const lista = embaralhar(produtos);
-
-  lista.forEach((p, i) => {
-  const destino =
-    i % 2 === 0
-      ? linha1
-      : linha2;
-
-  const prioridade =
-    i < 12;
-
-  destino.insertAdjacentHTML(
-    "beforeend",
-    criarCardProduto(
-      p,
-      prioridade
-    )
-  );
-});
-
-  // clona os cards para loop real
-  const clone1 = linha1.innerHTML;
-  const clone2 = linha2.innerHTML;
-
-  linha1.innerHTML += clone1;
-  linha2.innerHTML += clone2;
 }
-const imagensLinha1 =
-  linha1.querySelectorAll("img");
 
-const imagensLinha2 =
-  linha2.querySelectorAll("img");
-
-[...imagensLinha1, ...imagensLinha2]
-  .forEach((imagem, indice) => {
-    if (indice >= 12) {
-      imagem.loading = "lazy";
-      imagem.fetchPriority = "low";
-    }
-  });
 function carregarProdutosParaVoce() {
   const area =
     document.getElementById(
