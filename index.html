@@ -20,13 +20,9 @@
   display: flex;
   align-items: center;
   gap: clamp(8px, 1.5vw, 16px);
-  width: fit-content;
-  max-width: calc(100% - 32px);
   min-height: clamp(48px, 6vw, 72px);
   margin: 6px 16px 0;
-  padding: 0 0 0 clamp(10px, 2vw, 20px);
-  border-radius: 999px;
-  background: linear-gradient(145deg, #fff 8%, #f4f0ef 58%, #e8dedd);
+  background: transparent;
   color: #101010;
   font-size: clamp(1.125rem, 3.4vw, 2.45rem);
   font-weight: 800;
@@ -36,7 +32,7 @@
 
 .produtos-slider .qa-promocao-titulo::after {
   content: "";
-  flex: 0 1 clamp(18px, 10vw, 112px);
+  flex: 1 1 0;
   min-width: 12px;
   height: 3px;
   background: #cf0010;
