@@ -547,6 +547,8 @@ async function montarSlider() {
       return [{
         ...cadastro,
         limitePorCpf: oferta.limitePorCpf,
+        fotoOferta: oferta.fotoOferta,
+        imagem: oferta.fotoOferta || cadastro.imagem,
         preco: QAOfertas.preco(oferta.tipo, oferta.codigo, cadastro.preco),
         url: variante
           ? `produto.html?produto=${encodeURIComponent(cadastro.produto_chave)}&variante=${oferta.codigo}`
@@ -570,6 +572,14 @@ async function montarSlider() {
         if (!item.somentePanfleto && !item.limitePorCpf) return criarCardProduto(item, i < 4);
         const card = document.createElement("article");
         card.className = "produto-card qa-oferta-panfleto";
+        if (item.fotoOferta && /^Imgparte3\/oferta-\d{2}\.webp$/.test(item.fotoOferta)) {
+          const foto = document.createElement("img");
+          foto.className = "qa-foto-oferta";
+          foto.src = item.fotoOferta;
+          foto.alt = item.nome;
+          foto.loading = i < 4 ? "eager" : "lazy";
+          card.append(foto);
+        }
         const titulo = document.createElement("h3");
         titulo.textContent = item.nome;
         const preco = document.createElement("strong");
