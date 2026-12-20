@@ -586,11 +586,12 @@ async function montarSlider() {
         preco.textContent = new Intl.NumberFormat("pt-BR", {
           style: "currency", currency: "USD"
         }).format(item.preco);
-        const aviso = document.createElement("small");
-        aviso.textContent = item.limitePorCpf
-          ? "Limite de 1 unidade por CPF · Consulte disponibilidade na loja"
-          : "Consulte disponibilidade na loja";
-        card.append(titulo, preco, aviso);
+        card.append(titulo, preco);
+        if (item.limitePorCpf) {
+          const limite = document.createElement("small");
+          limite.textContent = "Limite de 1 unidade por CPF";
+          card.append(limite);
+        }
         if (item.url) {
           const link = document.createElement("a");
           link.href = item.url;
