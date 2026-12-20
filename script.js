@@ -13,9 +13,11 @@ window.QAOfertas = (() => {
     const agora = Date.now();
     if (!campanha || !(hora(campanha.inicio) <= agora && agora < hora(campanha.fim))) return [];
     return (Array.isArray(campanha.produtos) ? campanha.produtos : []).filter(item => item &&
-      (item.tipo === "produto" || item.tipo === "variante") &&
-      Number.isSafeInteger(item.codigo) && item.codigo > 0 &&
-      (item.preco === null || (Number.isFinite(item.preco) && item.preco > 0)));
+      ((item.tipo === "panfleto" && typeof item.nome === "string" && item.nome.trim() &&
+        Number.isFinite(item.preco) && item.preco > 0) ||
+      ((item.tipo === "produto" || item.tipo === "variante") &&
+        Number.isSafeInteger(item.codigo) && item.codigo > 0 &&
+        (item.preco === null || (Number.isFinite(item.preco) && item.preco > 0)))));
   }
 
   function preco(tipo, codigo, normal) {
@@ -37,7 +39,7 @@ window.QAOfertas = (() => {
     const chave = variante ? "numero_cadastro" : "id";
     const { data, error } = await window.supabaseClient
       .from(variante ? "catalogo_variantes" : "produtos")
-      .select(variante ? "numero_cadastro,produto_chave,nome,imagem,preco" : "id,nome,imagem,preco")
+      .select(variante ? "numero_cadastro,produto_chave,nome,imagem,preco,estoque" : "id,nome,imagem,preco,estoque")
       .eq("ativo", true)
       .in(chave, codigos);
     if (error) throw error;
@@ -526,18 +528,25 @@ async function montarSlider() {
     const ofertas = await QAOfertas.carregar();
     if (!ofertas.length) return;
     const codigos = tipo => ofertas.filter(item => item.tipo === tipo).map(item => item.codigo);
-    const [produtosBase, variantes] = await Promise.all([
+    const consultas = await Promise.allSettled([
       QAOfertas.consultar("produto", codigos("produto")),
       QAOfertas.consultar("variante", codigos("variante"))
     ]);
+    const [produtosBase, variantes] = consultas.map(resultado =>
+      resultado.status === "fulfilled" ? resultado.value : []);
     const produtosPorId = new Map(produtosBase.map(item => [Number(item.id), item]));
     const variantesPorCodigo = new Map(variantes.map(item => [Number(item.numero_cadastro), item]));
     const lista = QAOfertas.vigentes().flatMap(oferta => {
       const variante = oferta.tipo === "variante";
       const cadastro = (variante ? variantesPorCodigo : produtosPorId).get(oferta.codigo);
-      if (!cadastro) return [];
+      if (!cadastro && !oferta.nome) return [];
+      if (cadastro && !oferta.nome) oferta = { ...oferta, nome: cadastro.nome, preco: QAOfertas.preco(oferta.tipo, oferta.codigo, cadastro.preco) };
+      if (oferta.tipo === "panfleto" || !cadastro?.imagem || !(Number(cadastro.estoque) > 0)) {
+        return [{ ...oferta, somentePanfleto: true }];
+      }
       return [{
         ...cadastro,
+        limitePorCpf: oferta.limitePorCpf,
         preco: QAOfertas.preco(oferta.tipo, oferta.codigo, cadastro.preco),
         url: variante
           ? `produto.html?produto=${encodeURIComponent(cadastro.produto_chave)}&variante=${oferta.codigo}`
@@ -557,7 +566,29 @@ async function montarSlider() {
       }
       if (!animar) linha.style.animation = "none";
       const faixa = animar ? Array.from({ length: Math.ceil(12 / itens.length) }, () => itens).flat() : itens;
-      const cards = faixa.map((item, i) => criarCardProduto(item, i < 4)).join("");
+      const cards = faixa.map((item, i) => {
+        if (!item.somentePanfleto && !item.limitePorCpf) return criarCardProduto(item, i < 4);
+        const card = document.createElement("article");
+        card.className = "produto-card qa-oferta-panfleto";
+        const titulo = document.createElement("h3");
+        titulo.textContent = item.nome;
+        const preco = document.createElement("strong");
+        preco.textContent = new Intl.NumberFormat("pt-BR", {
+          style: "currency", currency: "USD"
+        }).format(item.preco);
+        const aviso = document.createElement("small");
+        aviso.textContent = item.limitePorCpf
+          ? "Limite de 1 unidade por CPF · Consulte disponibilidade na loja"
+          : "Consulte disponibilidade na loja";
+        card.append(titulo, preco, aviso);
+        if (item.url) {
+          const link = document.createElement("a");
+          link.href = item.url;
+          link.textContent = "Ver produto";
+          card.append(link);
+        }
+        return card.outerHTML;
+      }).join("");
       linha.innerHTML = animar ? cards + cards : cards;
     });
     if (!animar) vitrine.style.overflowX = "auto";
