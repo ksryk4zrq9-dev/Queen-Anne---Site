@@ -1,6 +1,6 @@
 {
-  "inicio": null,
-  "fim": null,
+  "inicio": "2026-12-19T00:00:00-03:00",
+  "fim": "2026-12-26T00:00:00-03:00",
   "produtos": [
     {
       "tipo": "panfleto",
@@ -10,7 +10,7 @@
     {
       "tipo": "variante",
       "codigo": 10863404,
-      "preco": 445.0,
+      "preco": 445,
       "nome": "Apple Watch Series 12 46 mm"
     },
     {
@@ -22,7 +22,7 @@
     {
       "tipo": "panfleto",
       "nome": "Monitor gamer Smartfy curvo UWQHD 34″",
-      "preco": 265.0
+      "preco": 265
     },
     {
       "tipo": "panfleto",
@@ -32,13 +32,13 @@
     {
       "tipo": "variante",
       "codigo": 10859944,
-      "preco": 140.0,
+      "preco": 140,
       "nome": "Projetor Wanbo Cube 1 350 lúmens HD"
     },
     {
       "tipo": "variante",
       "codigo": 10864281,
-      "preco": 380.0,
+      "preco": 380,
       "nome": "Scooter elétrica Interbras X13 Neo"
     },
     {
@@ -50,19 +50,19 @@
     {
       "tipo": "variante",
       "codigo": 10851648,
-      "preco": 30.0,
+      "preco": 30,
       "nome": "Massageador de pés More Fitness MF-20 110 V"
     },
     {
       "tipo": "variante",
       "codigo": 10861892,
-      "preco": 50.0,
+      "preco": 50,
       "nome": "Kit profissional Kemei KM-8540 bivolt"
     },
     {
       "tipo": "variante",
       "codigo": 10851617,
-      "preco": 34.0,
+      "preco": 34,
       "nome": "Modelador Enzo EN-1966 bivolt"
     },
     {
@@ -96,13 +96,13 @@
     {
       "tipo": "variante",
       "codigo": 10864096,
-      "preco": 16.0,
+      "preco": 16,
       "nome": "Ondulador Mega Star GWB008 32 mm bivolt"
     },
     {
       "tipo": "variante",
       "codigo": 10857744,
-      "preco": 5.0,
+      "preco": 5,
       "nome": "Dexe Hair Brown 25 ml × 10",
       "limitePorCpf": true
     },
@@ -136,50 +136,50 @@
     {
       "tipo": "panfleto",
       "nome": "Ar-condicionado Climax inverter R410 12.000 BTU 220 V 60 Hz com kit",
-      "preco": 299.0
+      "preco": 299
     },
     {
       "tipo": "variante",
       "codigo": 10862640,
-      "preco": 409.0,
+      "preco": 409,
       "nome": "Ar-condicionado Smartfy inverter 18.000 BTU 220 V 60 Hz com kit"
     },
     {
       "tipo": "variante",
       "codigo": 10862642,
-      "preco": 539.0,
+      "preco": 539,
       "nome": "Ar-condicionado Smartfy inverter 24.000 BTU 220 V 60 Hz com kit"
     },
     {
       "tipo": "panfleto",
       "nome": "Panela de pressão Luma Bella 5 L 110 V",
-      "preco": 47.0
+      "preco": 47
     },
     {
       "tipo": "variante",
       "codigo": 10865510,
-      "preco": 40.0,
+      "preco": 40,
       "nome": "Ventilador portátil Krab recarregável solar com umidificador"
     },
     {
       "tipo": "panfleto",
       "nome": "Liquidificador Mondial 1200 W 110 V",
-      "preco": 36.0
+      "preco": 36
     },
     {
       "tipo": "panfleto",
       "nome": "Churrasqueira Luma Bella 220 V",
-      "preco": 35.0
+      "preco": 35
     },
     {
       "tipo": "panfleto",
       "nome": "Desidratador de alimentos Winn Ing Star 220 V",
-      "preco": 67.0
+      "preco": 67
     },
     {
       "tipo": "panfleto",
       "nome": "Moto elétrica infantil",
-      "preco": 135.0
+      "preco": 135
     },
     {
       "tipo": "panfleto",
@@ -189,42 +189,42 @@
     {
       "tipo": "panfleto",
       "nome": "Kit colchão inflável Intex 152 × 203 × 25 cm L64765",
-      "preco": 21.0
+      "preco": 21
     },
     {
       "tipo": "panfleto",
       "nome": "Aquecedor de alimentos 110 V",
-      "preco": 16.0
+      "preco": 16
     },
     {
       "tipo": "panfleto",
       "nome": "Forno Maryland 120 litros 220 V",
-      "preco": 164.0
+      "preco": 164
     },
     {
       "tipo": "panfleto",
       "nome": "Chave de impacto INGCO 230 Nm",
-      "preco": 88.0
+      "preco": 88
     },
     {
       "tipo": "panfleto",
       "nome": "Kit INGCO 2 peças CKLI20256",
-      "preco": 142.0
+      "preco": 142
     },
     {
       "tipo": "panfleto",
       "nome": "Lousa infantil 3 em 1",
-      "preco": 26.0
+      "preco": 26
     },
     {
       "tipo": "panfleto",
       "nome": "Tênis Adidas",
-      "preco": 58.0
+      "preco": 58
     },
     {
       "tipo": "panfleto",
       "nome": "Cadeira de alimentação infantil",
-      "preco": 36.0
+      "preco": 36
     },
     {
       "tipo": "panfleto",
@@ -250,7 +250,7 @@
     {
       "tipo": "panfleto",
       "nome": "Champagne Moët & Chandon Brut 750 ml",
-      "preco": 65.0
+      "preco": 65
     }
   ]
 }
