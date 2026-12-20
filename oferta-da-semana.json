@@ -25,7 +25,8 @@
     {
       "tipo": "panfleto",
       "nome": "Monitor gamer Smartfy curvo UWQHD 34″",
-      "preco": 265
+      "preco": 265,
+      "fotoOferta": "Imgparte3/oferta-04.webp"
     },
     {
       "tipo": "panfleto",
@@ -44,7 +45,8 @@
       "tipo": "variante",
       "codigo": 10864281,
       "preco": 380,
-      "nome": "Scooter elétrica Interbras X13 Neo"
+      "nome": "Scooter elétrica Interbras X13 Neo",
+      "fotoOferta": "Imgparte3/oferta-07.webp"
     },
     {
       "tipo": "variante",
@@ -71,12 +73,14 @@
       "tipo": "variante",
       "codigo": 10851617,
       "preco": 34,
-      "nome": "Modelador Enzo EN-1966 bivolt"
+      "nome": "Modelador Enzo EN-1966 bivolt",
+      "fotoOferta": "Imgparte3/oferta-11.webp"
     },
     {
       "tipo": "panfleto",
       "nome": "Escova giratória Krab KBKC16 1200 W bivolt",
-      "preco": 17.5
+      "preco": 17.5,
+      "fotoOferta": "Imgparte3/oferta-12.webp"
     },
     {
       "tipo": "panfleto",
@@ -89,7 +93,8 @@
       "tipo": "panfleto",
       "nome": "Avec Blu Portofino 100 ml",
       "preco": 6.25,
-      "limitePorCpf": true
+      "limitePorCpf": true,
+      "fotoOferta": "Imgparte3/oferta-14.webp"
     },
     {
       "tipo": "panfleto",
@@ -153,7 +158,8 @@
     {
       "tipo": "panfleto",
       "nome": "Ar-condicionado Climax inverter R410 12.000 BTU 220 V 60 Hz com kit",
-      "preco": 299
+      "preco": 299,
+      "fotoOferta": "Imgparte3/oferta-23.webp"
     },
     {
       "tipo": "variante",
@@ -166,18 +172,21 @@
       "tipo": "variante",
       "codigo": 10862642,
       "preco": 539,
-      "nome": "Ar-condicionado Smartfy inverter 24.000 BTU 220 V 60 Hz com kit"
+      "nome": "Ar-condicionado Smartfy inverter 24.000 BTU 220 V 60 Hz com kit",
+      "fotoOferta": "Imgparte3/oferta-25.webp"
     },
     {
       "tipo": "panfleto",
       "nome": "Panela de pressão Luma Bella 5 L 110 V",
-      "preco": 47
+      "preco": 47,
+      "fotoOferta": "Imgparte3/oferta-26.webp"
     },
     {
       "tipo": "variante",
       "codigo": 10865510,
       "preco": 40,
-      "nome": "Ventilador portátil Krab recarregável solar com umidificador"
+      "nome": "Ventilador portátil Krab recarregável solar com umidificador",
+      "fotoOferta": "Imgparte3/oferta-27.webp"
     },
     {
       "tipo": "panfleto",
@@ -188,7 +197,8 @@
     {
       "tipo": "panfleto",
       "nome": "Churrasqueira Luma Bella 220 V",
-      "preco": 35
+      "preco": 35,
+      "fotoOferta": "Imgparte3/oferta-29.webp"
     },
     {
       "tipo": "panfleto",
@@ -199,12 +209,14 @@
     {
       "tipo": "panfleto",
       "nome": "Moto elétrica infantil",
-      "preco": 135
+      "preco": 135,
+      "fotoOferta": "Imgparte3/oferta-31.webp"
     },
     {
       "tipo": "panfleto",
       "nome": "Guarda-sol liso 115 cm",
-      "preco": 15.99
+      "preco": 15.99,
+      "fotoOferta": "Imgparte3/oferta-32.webp"
     },
     {
       "tipo": "panfleto",
@@ -215,12 +227,14 @@
     {
       "tipo": "panfleto",
       "nome": "Aquecedor de alimentos 110 V",
-      "preco": 16
+      "preco": 16,
+      "fotoOferta": "Imgparte3/oferta-34.webp"
     },
     {
       "tipo": "panfleto",
       "nome": "Forno Maryland 120 litros 220 V",
-      "preco": 164
+      "preco": 164,
+      "fotoOferta": "Imgparte3/oferta-35.webp"
     },
     {
       "tipo": "panfleto",
@@ -237,17 +251,20 @@
     {
       "tipo": "panfleto",
       "nome": "Lousa infantil 3 em 1",
-      "preco": 26
+      "preco": 26,
+      "fotoOferta": "Imgparte3/oferta-38.webp"
     },
     {
       "tipo": "panfleto",
       "nome": "Tênis Adidas",
-      "preco": 58
+      "preco": 58,
+      "fotoOferta": "Imgparte3/oferta-39.webp"
     },
     {
       "tipo": "panfleto",
       "nome": "Cadeira de alimentação infantil",
-      "preco": 36
+      "preco": 36,
+      "fotoOferta": "Imgparte3/oferta-40.webp"
     },
     {
       "tipo": "panfleto",
