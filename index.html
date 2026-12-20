@@ -136,25 +136,27 @@
   font-size: 14px;
 }
 
-  .produtos-slider .qa-oferta-panfleto {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 12px;
-    padding: 20px;
-    text-align: left;
+  .produtos-slider .linha > .produto-card {
+    --qa-largura-card: clamp(184px, 16vw, 250px);
+    height: 352px;
+    min-height: 352px;
   }
-  .produtos-slider .qa-oferta-panfleto strong {
-    color: #b60012;
-    font-size: 1.35rem;
+
+  .produtos-slider .linha > .produto-card:focus-within {
+    border-color: #d80000;
+    box-shadow: 0 7px 20px rgba(0, 0, 0, .16);
   }
-  .produtos-slider .linha > .qa-oferta-panfleto img.qa-foto-oferta {
-    align-self: center;
-    width: 100%;
-    height: 138px;
-    max-width: 180px;
-    object-fit: contain;
+
+  .produtos-slider .linha:focus-within {
+    animation-play-state: paused;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .produtos-slider .linha > .produto-card:hover {
+      transform: translateY(-5px);
+      border-color: #e3b8b8;
+      box-shadow: 0 9px 24px rgba(0, 0, 0, .17);
+    }
   }
 </style>
 </head>
@@ -285,7 +287,7 @@
 <script src="./js/supabase-api.js"></script>
 
 <script src="./produto.js"></script>
-<script src="./script.js?v=ofertas-50"></script>
+<script src="./script.js?v=ofertas-cards-51"></script>
 
 </body>
 </html>
