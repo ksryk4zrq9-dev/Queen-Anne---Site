@@ -1,66 +1,252 @@
 {
-  "inicio": "2026-12-12T00:00:00-03:00",
-  "fim": "2026-12-19T00:00:00-03:00",
+  "inicio": null,
+  "fim": null,
   "produtos": [
     {
+      "tipo": "panfleto",
+      "nome": "iPhone 18 Pro Max A3473 256 GB Silver",
+      "preco": 1387.75
+    },
+    {
       "tipo": "variante",
-      "codigo": 10855696,
-      "preco": 418
+      "codigo": 10863404,
+      "preco": 445.0,
+      "nome": "Apple Watch Series 12 46 mm"
     },
     {
-      "tipo": "produto",
-      "codigo": 51,
-      "preco": 17
+      "tipo": "variante",
+      "codigo": 10861844,
+      "preco": 315.75,
+      "nome": "Redmi Note 17 Pro 5G 8/256 GB"
     },
     {
-      "tipo": "produto",
-      "codigo": 7,
+      "tipo": "panfleto",
+      "nome": "Monitor gamer Smartfy curvo UWQHD 34″",
+      "preco": 265.0
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "JBL Flip 7",
+      "preco": 74.99
+    },
+    {
+      "tipo": "variante",
+      "codigo": 10859944,
+      "preco": 140.0,
+      "nome": "Projetor Wanbo Cube 1 350 lúmens HD"
+    },
+    {
+      "tipo": "variante",
+      "codigo": 10864281,
+      "preco": 380.0,
+      "nome": "Scooter elétrica Interbras X13 Neo"
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Roteador TP-Link Archer AX12 AX1500",
+      "preco": 27.5
+    },
+    {
+      "tipo": "variante",
+      "codigo": 10851648,
+      "preco": 30.0,
+      "nome": "Massageador de pés More Fitness MF-20 110 V"
+    },
+    {
+      "tipo": "variante",
+      "codigo": 10861892,
+      "preco": 50.0,
+      "nome": "Kit profissional Kemei KM-8540 bivolt"
+    },
+    {
+      "tipo": "variante",
+      "codigo": 10851617,
+      "preco": 34.0,
+      "nome": "Modelador Enzo EN-1966 bivolt"
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Escova giratória Krab KBKC16 1200 W bivolt",
       "preco": 17.5
     },
     {
-      "tipo": "variante",
-      "codigo": 10854957,
-      "preco": 119
+      "tipo": "panfleto",
+      "nome": "Antônio Banderas The Icon Supreme Woman",
+      "preco": 21.9,
+      "limitePorCpf": true
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Avec Blu Portofino 100 ml",
+      "preco": 6.25,
+      "limitePorCpf": true
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Arabiyat Sugar Vanilla",
+      "preco": 26.9,
+      "limitePorCpf": true
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Escova secadora Smartfy ES04W bivolt",
+      "preco": 16.5
     },
     {
       "tipo": "variante",
-      "codigo": 10865364,
-      "preco": 205
+      "codigo": 10864096,
+      "preco": 16.0,
+      "nome": "Ondulador Mega Star GWB008 32 mm bivolt"
     },
     {
       "tipo": "variante",
-      "codigo": 10866029,
-      "preco": 153
+      "codigo": 10857744,
+      "preco": 5.0,
+      "nome": "Dexe Hair Brown 25 ml × 10",
+      "limitePorCpf": true
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Máscara Karseell 500 ml",
+      "preco": 5.25,
+      "limitePorCpf": true
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "French Avenue Vulcan Feu",
+      "preco": 27.45,
+      "limitePorCpf": true
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Armaf Odyssey Mandarin Sky",
+      "preco": 18.25,
+      "limitePorCpf": true
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Kit Marina de Bourbon",
+      "preco": 24.99,
+      "limitePorCpf": true
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Ar-condicionado Climax inverter R410 12.000 BTU 220 V 60 Hz com kit",
+      "preco": 299.0
     },
     {
       "tipo": "variante",
-      "codigo": 10864066,
-      "preco": 26
+      "codigo": 10862640,
+      "preco": 409.0,
+      "nome": "Ar-condicionado Smartfy inverter 18.000 BTU 220 V 60 Hz com kit"
     },
     {
       "tipo": "variante",
-      "codigo": 10851786,
-      "preco": 8.5
+      "codigo": 10862642,
+      "preco": 539.0,
+      "nome": "Ar-condicionado Smartfy inverter 24.000 BTU 220 V 60 Hz com kit"
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Panela de pressão Luma Bella 5 L 110 V",
+      "preco": 47.0
     },
     {
       "tipo": "variante",
-      "codigo": 10853506,
-      "preco": 7.5
+      "codigo": 10865510,
+      "preco": 40.0,
+      "nome": "Ventilador portátil Krab recarregável solar com umidificador"
     },
     {
-      "tipo": "variante",
-      "codigo": 1254067,
-      "preco": 25.5
+      "tipo": "panfleto",
+      "nome": "Liquidificador Mondial 1200 W 110 V",
+      "preco": 36.0
     },
     {
-      "tipo": "variante",
-      "codigo": 1251483,
-      "preco": 15.5
+      "tipo": "panfleto",
+      "nome": "Churrasqueira Luma Bella 220 V",
+      "preco": 35.0
     },
     {
-      "tipo": "variante",
-      "codigo": 10862219,
-      "preco": 1020
+      "tipo": "panfleto",
+      "nome": "Desidratador de alimentos Winn Ing Star 220 V",
+      "preco": 67.0
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Moto elétrica infantil",
+      "preco": 135.0
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Guarda-sol liso 115 cm",
+      "preco": 15.99
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Kit colchão inflável Intex 152 × 203 × 25 cm L64765",
+      "preco": 21.0
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Aquecedor de alimentos 110 V",
+      "preco": 16.0
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Forno Maryland 120 litros 220 V",
+      "preco": 164.0
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Chave de impacto INGCO 230 Nm",
+      "preco": 88.0
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Kit INGCO 2 peças CKLI20256",
+      "preco": 142.0
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Lousa infantil 3 em 1",
+      "preco": 26.0
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Tênis Adidas",
+      "preco": 58.0
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Cadeira de alimentação infantil",
+      "preco": 36.0
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Espumante Piccini Prosecco Rosé 750 ml",
+      "preco": 12.5
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Espumante Vilarnau Cava Brut Reserva 750 ml",
+      "preco": 9.9
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Espumante Freixenet Ice semi-seco 750 ml",
+      "preco": 10.2
+    },
+    {
+      "tipo": "produto",
+      "codigo": 71,
+      "preco": 8.99,
+      "nome": "Espumante Villa Sandi Rosé 750 ml"
+    },
+    {
+      "tipo": "panfleto",
+      "nome": "Champagne Moët & Chandon Brut 750 ml",
+      "preco": 65.0
     }
   ]
 }
