@@ -546,7 +546,6 @@ async function montarSlider() {
       }
       return [{
         ...cadastro,
-        limitePorCpf: oferta.limitePorCpf,
         fotoOferta: oferta.fotoOferta,
         imagem: oferta.fotoOferta || cadastro.imagem,
         preco: QAOfertas.preco(oferta.tipo, oferta.codigo, cadastro.preco),
@@ -569,7 +568,7 @@ async function montarSlider() {
       if (!animar) linha.style.animation = "none";
       const faixa = animar ? Array.from({ length: Math.ceil(12 / itens.length) }, () => itens).flat() : itens;
       const cards = faixa.map((item, i) => {
-        if (!item.somentePanfleto && !item.limitePorCpf) return criarCardProduto(item, i < 4);
+        if (!item.somentePanfleto) return criarCardProduto(item, i < 4);
         const card = document.createElement("article");
         card.className = "produto-card qa-oferta-panfleto";
         if (item.fotoOferta && /^Imgparte3\/oferta-\d{2}\.webp$/.test(item.fotoOferta)) {
@@ -587,11 +586,6 @@ async function montarSlider() {
           style: "currency", currency: "USD"
         }).format(item.preco);
         card.append(titulo, preco);
-        if (item.limitePorCpf) {
-          const limite = document.createElement("small");
-          limite.textContent = "Limite de 1 unidade por CPF";
-          card.append(limite);
-        }
         if (item.url) {
           const link = document.createElement("a");
           link.href = item.url;
