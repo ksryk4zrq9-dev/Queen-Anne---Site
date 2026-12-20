@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oferta da semana | Queen Anne</title>
+<link rel="stylesheet" href="style.css?v=banner-fade-5">
+<style>
+  .qa-detalhe-oferta { width: min(100% - 32px, 700px); margin: 24px auto 48px; }
+  .qa-detalhe-oferta article { margin-top: 16px; }
+  .qa-detalhe-oferta img { width: min(100%, 340px); max-width: 340px; height: 250px; margin: 0; }
+  .qa-detalhe-oferta img[hidden], .qa-detalhe-oferta article[hidden] { display: none; }
+  .qa-detalhe-oferta h1 { font-size: clamp(1.25rem, 4vw, 2rem); margin: 16px 0; }
+</style>
+</head>
+<body>
+<main class="qa-detalhe-oferta">
+  <a href="index.html#promocao-da-semana">← Voltar às ofertas</a>
+  <p id="status-oferta" role="status">Carregando oferta…</p>
+  <article class="produto-card" id="detalhe-oferta" hidden>
+    <img id="foto-oferta" alt="" hidden>
+    <h1 id="nome-oferta"></h1>
+    <p class="preco" id="preco-oferta"></p>
+  </article>
+</main>
+<script src="script.js?v=ofertas-cards-51"></script>
+<script>
+(async () => {
+  const status = document.getElementById("status-oferta");
+  const nome = new URLSearchParams(location.search).get("item");
+  try {
+    const ofertas = await window.QAOfertas.carregar();
+    const oferta = ofertas.find(item => item.nome === nome);
+    if (!oferta || !Number.isFinite(oferta.preco)) {
+      status.textContent = "Oferta da semana encerrada ou não encontrada.";
+      return;
+    }
+    document.title = oferta.nome + " | Queen Anne";
+    document.getElementById("nome-oferta").textContent = oferta.nome;
+    document.getElementById("preco-oferta").textContent = "U$ " + oferta.preco.toFixed(2);
+    if (/^Imgparte3\/oferta-\d{2}\.webp$/.test(oferta.fotoOferta || "")) {
+      const foto = document.getElementById("foto-oferta");
+      foto.alt = oferta.nome;
+      foto.addEventListener("error", () => { foto.hidden = true; });
+      foto.src = oferta.fotoOferta;
+      foto.hidden = false;
+    }
+    document.getElementById("detalhe-oferta").hidden = false;
+    status.hidden = true;
+    window.QAOfertas.aoEncerrar(() => {
+      document.getElementById("detalhe-oferta").hidden = true;
+      status.textContent = "Oferta da semana encerrada.";
+      status.hidden = false;
+    });
+  } catch {
+    status.textContent = "Não foi possível carregar a oferta.";
+  }
+})();
+</script>
+</body>
+</html>
