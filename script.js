@@ -258,7 +258,7 @@ const paginaAtual =
     .pop()
     .toLowerCase();
 
-if (paginaAtual !== "categoria.html") {
+if (paginaAtual !== "categoria.html" && paginaAtual !== "oferta.html") {
   carregarProdutosDoSite();
 }
 
@@ -467,7 +467,12 @@ if (primeiraCamada && segundaCamada) {
 }
 
 
- function criarCardProduto(p, prioridade = false) {
+function escaparCard(valor) {
+  return String(valor).replace(/[&<>"']/g, caractere =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[caractere]);
+}
+
+function criarCardProduto(p, prioridade = false) {
   const link =
     p.url || `produto.html?id=${p.id}`;
 
@@ -489,10 +494,10 @@ if (primeiraCamada && segundaCamada) {
 
   return `
     <div class="produto-card">
-      <a href="${link}">
+      <a href="${escaparCard(link)}">
         <img
-          src="${imagem}"
-          alt="${p.nome || "Produto"}"
+          src="${escaparCard(imagem)}"
+          alt="${escaparCard(p.nome || "Produto")}"
           ${carregamentoImagem}
           decoding="async"
           width="300"
@@ -501,7 +506,7 @@ if (primeiraCamada && segundaCamada) {
       </a>
 
       <h3>
-        ${p.nome || "Produto"}
+        ${escaparCard(p.nome || "Produto")}
       </h3>
 
       <p class="preco">
@@ -511,7 +516,7 @@ if (primeiraCamada && segundaCamada) {
       </p>
 
       <a
-        href="${link}"
+        href="${escaparCard(link)}"
         class="btn-ver"
       >
         Ver produto
@@ -539,19 +544,19 @@ async function montarSlider() {
     const lista = QAOfertas.vigentes().flatMap(oferta => {
       const variante = oferta.tipo === "variante";
       const cadastro = (variante ? variantesPorCodigo : produtosPorId).get(oferta.codigo);
-      if (!cadastro && !oferta.nome) return [];
-      if (cadastro && !oferta.nome) oferta = { ...oferta, nome: cadastro.nome, preco: QAOfertas.preco(oferta.tipo, oferta.codigo, cadastro.preco) };
-      if (oferta.tipo === "panfleto" || !cadastro?.imagem || !(Number(cadastro.estoque) > 0)) {
-        return [{ ...oferta, somentePanfleto: true }];
+      const nome = oferta.nome || cadastro?.nome;
+      if (!nome) return [];
+      const detalheOferta = `oferta.html?item=${encodeURIComponent(nome)}`;
+      let url = detalheOferta;
+      if (cadastro) {
+        url = variante
+          ? `produto.html?produto=${encodeURIComponent(cadastro.produto_chave)}&variante=${oferta.codigo}`
+          : `produto.html?id=${oferta.codigo}`;
       }
       return [{
-        ...cadastro,
-        fotoOferta: oferta.fotoOferta,
-        imagem: oferta.fotoOferta || cadastro.imagem,
-        preco: QAOfertas.preco(oferta.tipo, oferta.codigo, cadastro.preco),
-        url: variante
-          ? `produto.html?produto=${encodeURIComponent(cadastro.produto_chave)}&variante=${oferta.codigo}`
-          : `produto.html?id=${oferta.codigo}`
+        nome, url,
+        imagem: oferta.fotoOferta || cadastro?.imagem,
+        preco: oferta.preco ?? cadastro?.preco
       }];
     });
     if (!lista.length) return;
@@ -567,33 +572,7 @@ async function montarSlider() {
       }
       if (!animar) linha.style.animation = "none";
       const faixa = animar ? Array.from({ length: Math.ceil(12 / itens.length) }, () => itens).flat() : itens;
-      const cards = faixa.map((item, i) => {
-        if (!item.somentePanfleto) return criarCardProduto(item, i < 4);
-        const card = document.createElement("article");
-        card.className = "produto-card qa-oferta-panfleto";
-        if (item.fotoOferta && /^Imgparte3\/oferta-\d{2}\.webp$/.test(item.fotoOferta)) {
-          const foto = document.createElement("img");
-          foto.className = "qa-foto-oferta";
-          foto.src = item.fotoOferta;
-          foto.alt = item.nome;
-          foto.loading = i < 4 ? "eager" : "lazy";
-          card.append(foto);
-        }
-        const titulo = document.createElement("h3");
-        titulo.textContent = item.nome;
-        const preco = document.createElement("strong");
-        preco.textContent = new Intl.NumberFormat("pt-BR", {
-          style: "currency", currency: "USD"
-        }).format(item.preco);
-        card.append(titulo, preco);
-        if (item.url) {
-          const link = document.createElement("a");
-          link.href = item.url;
-          link.textContent = "Ver produto";
-          card.append(link);
-        }
-        return card.outerHTML;
-      }).join("");
+      const cards = faixa.map((item, i) => criarCardProduto(item, i < 4)).join("");
       linha.innerHTML = animar ? cards + cards : cards;
     });
     if (!animar) vitrine.style.overflowX = "auto";
