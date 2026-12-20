@@ -5,19 +5,22 @@
     {
       "tipo": "panfleto",
       "nome": "iPhone 18 Pro Max A3473 256 GB Silver",
-      "preco": 1387.75
+      "preco": 1387.75,
+      "fotoOferta": "Imgparte3/oferta-01.webp"
     },
     {
       "tipo": "variante",
       "codigo": 10863404,
       "preco": 445,
-      "nome": "Apple Watch Series 12 46 mm"
+      "nome": "Apple Watch Series 12 46 mm",
+      "fotoOferta": "Imgparte3/oferta-02.webp"
     },
     {
       "tipo": "variante",
       "codigo": 10861844,
       "preco": 315.75,
-      "nome": "Redmi Note 17 Pro 5G 8/256 GB"
+      "nome": "Redmi Note 17 Pro 5G 8/256 GB",
+      "fotoOferta": "Imgparte3/oferta-03.webp"
     },
     {
       "tipo": "panfleto",
@@ -27,13 +30,15 @@
     {
       "tipo": "panfleto",
       "nome": "JBL Flip 7",
-      "preco": 74.99
+      "preco": 74.99,
+      "fotoOferta": "Imgparte3/oferta-05.webp"
     },
     {
       "tipo": "variante",
       "codigo": 10859944,
       "preco": 140,
-      "nome": "Projetor Wanbo Cube 1 350 lúmens HD"
+      "nome": "Projetor Wanbo Cube 1 350 lúmens HD",
+      "fotoOferta": "Imgparte3/oferta-06.webp"
     },
     {
       "tipo": "variante",
@@ -45,19 +50,22 @@
       "tipo": "variante",
       "nome": "Roteador TP-Link Archer AX12 AX1500",
       "preco": 27.5,
-      "codigo": 1234468
+      "codigo": 1234468,
+      "fotoOferta": "Imgparte3/oferta-08.webp"
     },
     {
       "tipo": "variante",
       "codigo": 10851648,
       "preco": 30,
-      "nome": "Massageador de pés More Fitness MF-20 110 V"
+      "nome": "Massageador de pés More Fitness MF-20 110 V",
+      "fotoOferta": "Imgparte3/oferta-09.webp"
     },
     {
       "tipo": "variante",
       "codigo": 10861892,
       "preco": 50,
-      "nome": "Kit profissional Kemei KM-8540 bivolt"
+      "nome": "Kit profissional Kemei KM-8540 bivolt",
+      "fotoOferta": "Imgparte3/oferta-10.webp"
     },
     {
       "tipo": "variante",
@@ -74,7 +82,8 @@
       "tipo": "panfleto",
       "nome": "Antônio Banderas The Icon Supreme Woman",
       "preco": 21.9,
-      "limitePorCpf": true
+      "limitePorCpf": true,
+      "fotoOferta": "Imgparte3/oferta-13.webp"
     },
     {
       "tipo": "panfleto",
@@ -86,52 +95,60 @@
       "tipo": "panfleto",
       "nome": "Arabiyat Sugar Vanilla",
       "preco": 26.9,
-      "limitePorCpf": true
+      "limitePorCpf": true,
+      "fotoOferta": "Imgparte3/oferta-15.webp"
     },
     {
       "tipo": "panfleto",
       "nome": "Escova secadora Smartfy ES04W bivolt",
-      "preco": 16.5
+      "preco": 16.5,
+      "fotoOferta": "Imgparte3/oferta-16.webp"
     },
     {
       "tipo": "variante",
       "codigo": 10864096,
       "preco": 16,
-      "nome": "Ondulador Mega Star GWB008 32 mm bivolt"
+      "nome": "Ondulador Mega Star GWB008 32 mm bivolt",
+      "fotoOferta": "Imgparte3/oferta-17.webp"
     },
     {
       "tipo": "variante",
       "codigo": 10857744,
       "preco": 5,
       "nome": "Dexe Hair Brown 25 ml × 10",
-      "limitePorCpf": true
+      "limitePorCpf": true,
+      "fotoOferta": "Imgparte3/oferta-18.webp"
     },
     {
       "tipo": "variante",
       "nome": "Máscara Karseell 500 ml",
       "preco": 5.25,
       "limitePorCpf": true,
-      "codigo": 1237239
+      "codigo": 1237239,
+      "fotoOferta": "Imgparte3/oferta-19.webp"
     },
     {
       "tipo": "variante",
       "nome": "French Avenue Vulcan Feu",
       "preco": 27.45,
       "limitePorCpf": true,
-      "codigo": 1251486
+      "codigo": 1251486,
+      "fotoOferta": "Imgparte3/oferta-20.webp"
     },
     {
       "tipo": "variante",
       "nome": "Armaf Odyssey Mandarin Sky",
       "preco": 18.25,
       "limitePorCpf": true,
-      "codigo": 1258450
+      "codigo": 1258450,
+      "fotoOferta": "Imgparte3/oferta-21.webp"
     },
     {
       "tipo": "panfleto",
       "nome": "Kit Marina de Bourbon",
       "preco": 24.99,
-      "limitePorCpf": true
+      "limitePorCpf": true,
+      "fotoOferta": "Imgparte3/oferta-22.webp"
     },
     {
       "tipo": "panfleto",
@@ -142,7 +159,8 @@
       "tipo": "variante",
       "codigo": 10862640,
       "preco": 409,
-      "nome": "Ar-condicionado Smartfy inverter 18.000 BTU 220 V 60 Hz com kit"
+      "nome": "Ar-condicionado Smartfy inverter 18.000 BTU 220 V 60 Hz com kit",
+      "fotoOferta": "Imgparte3/oferta-24.webp"
     },
     {
       "tipo": "variante",
@@ -164,7 +182,8 @@
     {
       "tipo": "panfleto",
       "nome": "Liquidificador Mondial 1200 W 110 V",
-      "preco": 36
+      "preco": 36,
+      "fotoOferta": "Imgparte3/oferta-28.webp"
     },
     {
       "tipo": "panfleto",
@@ -174,7 +193,8 @@
     {
       "tipo": "panfleto",
       "nome": "Desidratador de alimentos Winn Ing Star 220 V",
-      "preco": 67
+      "preco": 67,
+      "fotoOferta": "Imgparte3/oferta-30.webp"
     },
     {
       "tipo": "panfleto",
@@ -189,7 +209,8 @@
     {
       "tipo": "panfleto",
       "nome": "Kit colchão inflável Intex 152 × 203 × 25 cm L64765",
-      "preco": 21
+      "preco": 21,
+      "fotoOferta": "Imgparte3/oferta-33.webp"
     },
     {
       "tipo": "panfleto",
@@ -204,12 +225,14 @@
     {
       "tipo": "panfleto",
       "nome": "Chave de impacto INGCO 230 Nm",
-      "preco": 88
+      "preco": 88,
+      "fotoOferta": "Imgparte3/oferta-36.webp"
     },
     {
       "tipo": "panfleto",
       "nome": "Kit INGCO 2 peças CKLI20256",
-      "preco": 142
+      "preco": 142,
+      "fotoOferta": "Imgparte3/oferta-37.webp"
     },
     {
       "tipo": "panfleto",
@@ -229,28 +252,33 @@
     {
       "tipo": "panfleto",
       "nome": "Espumante Piccini Prosecco Rosé 750 ml",
-      "preco": 12.5
+      "preco": 12.5,
+      "fotoOferta": "Imgparte3/oferta-41.webp"
     },
     {
       "tipo": "panfleto",
       "nome": "Espumante Vilarnau Cava Brut Reserva 750 ml",
-      "preco": 9.9
+      "preco": 9.9,
+      "fotoOferta": "Imgparte3/oferta-42.webp"
     },
     {
       "tipo": "panfleto",
       "nome": "Espumante Freixenet Ice semi-seco 750 ml",
-      "preco": 10.2
+      "preco": 10.2,
+      "fotoOferta": "Imgparte3/oferta-43.webp"
     },
     {
       "tipo": "produto",
       "codigo": 71,
       "preco": 8.99,
-      "nome": "Espumante Villa Sandi Rosé 750 ml"
+      "nome": "Espumante Villa Sandi Rosé 750 ml",
+      "fotoOferta": "Imgparte3/oferta-44.webp"
     },
     {
       "tipo": "panfleto",
       "nome": "Champagne Moët & Chandon Brut 750 ml",
-      "preco": 65
+      "preco": 65,
+      "fotoOferta": "Imgparte3/oferta-45.webp"
     }
   ]
 }
