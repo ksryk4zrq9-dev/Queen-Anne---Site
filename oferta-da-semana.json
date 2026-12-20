@@ -42,9 +42,10 @@
       "nome": "Scooter elétrica Interbras X13 Neo"
     },
     {
-      "tipo": "panfleto",
+      "tipo": "variante",
       "nome": "Roteador TP-Link Archer AX12 AX1500",
-      "preco": 27.5
+      "preco": 27.5,
+      "codigo": 1234468
     },
     {
       "tipo": "variante",
@@ -106,22 +107,25 @@
       "limitePorCpf": true
     },
     {
-      "tipo": "panfleto",
+      "tipo": "variante",
       "nome": "Máscara Karseell 500 ml",
       "preco": 5.25,
-      "limitePorCpf": true
+      "limitePorCpf": true,
+      "codigo": 1237239
     },
     {
-      "tipo": "panfleto",
+      "tipo": "variante",
       "nome": "French Avenue Vulcan Feu",
       "preco": 27.45,
-      "limitePorCpf": true
+      "limitePorCpf": true,
+      "codigo": 1251486
     },
     {
-      "tipo": "panfleto",
+      "tipo": "variante",
       "nome": "Armaf Odyssey Mandarin Sky",
       "preco": 18.25,
-      "limitePorCpf": true
+      "limitePorCpf": true,
+      "codigo": 1258450
     },
     {
       "tipo": "panfleto",
