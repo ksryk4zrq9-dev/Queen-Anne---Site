@@ -1,61 +1,203 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oferta da semana | Queen Anne</title>
-<link rel="stylesheet" href="style.css?v=banner-fade-5">
-<style>
-  .qa-detalhe-oferta { width: min(100% - 32px, 700px); margin: 24px auto 48px; }
-  .qa-detalhe-oferta article { margin-top: 16px; }
-  .qa-detalhe-oferta img { width: min(100%, 340px); max-width: 340px; height: 250px; margin: 0; }
-  .qa-detalhe-oferta img[hidden], .qa-detalhe-oferta article[hidden] { display: none; }
-  .qa-detalhe-oferta h1 { font-size: clamp(1.25rem, 4vw, 2rem); margin: 16px 0; }
-</style>
-</head>
-<body>
-<main class="qa-detalhe-oferta">
-  <a href="index.html#promocao-da-semana">← Voltar às ofertas</a>
-  <p id="status-oferta" role="status">Carregando oferta…</p>
-  <article class="produto-card" id="detalhe-oferta" hidden>
-    <img id="foto-oferta" alt="" hidden>
-    <h1 id="nome-oferta"></h1>
-    <p class="preco" id="preco-oferta"></p>
-  </article>
-</main>
-<script src="script.js?v=ofertas-cards-51"></script>
-<script>
-(async () => {
-  const status = document.getElementById("status-oferta");
-  const nome = new URLSearchParams(location.search).get("item");
-  try {
-    const ofertas = await window.QAOfertas.carregar();
-    const oferta = ofertas.find(item => item.nome === nome);
-    if (!oferta || !Number.isFinite(oferta.preco)) {
-      status.textContent = "Oferta da semana encerrada ou não encontrada.";
-      return;
-    }
-    document.title = oferta.nome + " | Queen Anne";
-    document.getElementById("nome-oferta").textContent = oferta.nome;
-    document.getElementById("preco-oferta").textContent = "U$ " + oferta.preco.toFixed(2);
-    if (/^Imgparte3\/oferta-\d{2}\.webp$/.test(oferta.fotoOferta || "")) {
-      const foto = document.getElementById("foto-oferta");
-      foto.alt = oferta.nome;
-      foto.addEventListener("error", () => { foto.hidden = true; });
-      foto.src = oferta.fotoOferta;
-      foto.hidden = false;
-    }
-    document.getElementById("detalhe-oferta").hidden = false;
-    status.hidden = true;
-    window.QAOfertas.aoEncerrar(() => {
-      document.getElementById("detalhe-oferta").hidden = true;
-      status.textContent = "Oferta da semana encerrada.";
-      status.hidden = false;
-    });
-  } catch {
-    status.textContent = "Não foi possível carregar a oferta.";
+  <meta charset="UTF-8" />
+  <title>Queen Anne | Oferta da semana</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- CSS GLOBAL -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Ajustes LOCAIS (somente nesta página) -->
+  <style>
+    body.pagina-produto { background: #070707; color: #fff; }
+
+    body.pagina-produto {
+  background: #070707;
+  color: #fff;
+}
+
+.loading-produto {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #f8f8f8;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #222;
+}
+
+.loading-produto-spinner {
+  width: 46px;
+  height: 46px;
+
+  border: 4px solid #e5e5e5;
+  border-top-color: #d40000;
+  border-radius: 50%;
+
+  animation: qaLoadingProduto 0.8s linear infinite;
+}
+
+@keyframes qaLoadingProduto {
+  to {
+    transform: rotate(360deg);
   }
-})();
-</script>
+}
+
+.pdp-carregando {
+  visibility: hidden;
+}
+
+    .pdp-meta {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      color: rgba(255,255,255,.78);
+      font-size: 14px;
+    }
+    .pdp-meta strong { color: rgba(255,255,255,.92); }
+
+    .pdp-longdesc { padding: 18px 0 0; }
+    .pdp-longdesc h3 { margin: 0 0 10px; font-size: 18px; }
+    .pdp-longdesc p { margin: 0; line-height: 1.75; color: #666; }
+
+    .pdp-destaques {
+      margin: 22px 0 0;
+      padding-left: 22px;
+      color: #666;
+      line-height: 1.75;
+    }
+    .pdp-destaques li { margin-bottom: 7px; }
+
+    .pdp-video { padding: 18px 0 0; }
+    .pdp-video h3 { margin: 0 0 12px; font-size: 18px; }
+    .pdp-video-box {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+    .pdp-video-box iframe {
+      width: 100%;
+      height: min(520px, 55vw);
+      display: block;
+    }
+
+    /* relacionados (cartão simples) */
+    .pdp-rel-inner{
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .pdp-rel-inner img{
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: rgba(255,255,255,.02);
+    }
+    .pdp-rel-inner h4{ color:#fff; margin:10px 0 6px; font-size:14px; }
+    .pdp-rel-inner p{ color:#ff2a2a; margin:0; font-weight:800; }
+    #linkCatalogoOferta[hidden], #btnWhats[hidden], #statusOferta[hidden] { display: none; }
+    #conteudoProduto > section[hidden] { display: none !important; }
+    .qa-status-oferta { padding: 24px; background: #fff; color: #222; text-align: center; }
+  </style>
+</head>
+
+<body class="pagina-produto">
+  <div id="loadingProduto" class="loading-produto">
+  <div class="loading-produto-spinner"></div>
+  <span>Carregando produto...</span>
+</div>
+  <div id="header"></div>
+
+  <main class="pdp pdp-carregando" id="conteudoProduto">
+  <p id="statusOferta" role="status" class="qa-status-oferta" hidden></p>
+ <section class="pdp-hero pdp-clean-hero">
+  <div class="pdp-clean-shell">
+
+    <div class="pdp-clean-gallery">
+      <div class="pdp-thumbs-col" id="pdpThumbs"></div>
+
+      <div class="pdp-image-card">
+        <img id="pdpHeroImg" class="pdp-hero-img" src="" alt="">
+      </div>
+    </div>
+
+    <div class="pdp-clean-info">
+      
+
+      <h1 id="pdpTitle" class="pdp-title">Carregando...</h1>
+
+<div id="pdpSpecsResumo" class="pdp-specs-resumo"></div>
+
+      <div class="pdp-price-row">
+        <div id="pdpPrice" class="pdp-price">U$ 0.00</div>
+        
+      </div>
+
+      <div class="pdp-benefits-row">
+        <div>🚚 <strong>Retirada rápida</strong><span>Produtos previamente separados</span></div>
+        <div>💬 <strong>Suporte dedicado</strong><span>Atendimento via WhatsApp</span></div>
+        <div>🔒 <strong>Compra segura</strong><span>Pedido conferido manualmente</span></div>
+      </div>
+
+      <div class="pdp-cta-row">
+        <a class="pdp-btn primary" id="linkCatalogoOferta" hidden>Ver no catálogo</a>
+        <a class="pdp-btn ghost" id="btnWhats" hidden target="_blank" rel="noopener">Comprar pelo WhatsApp</a>
+      </div>
+
+  </div>
+  </div>
+</section>
+    <!-- SECTION 1 -->
+    <section class="pdp-section">
+      <div class="pdp-section-inner">
+        <h2 class="pdp-h2" id="pdpH2_1">Sobre este produto</h2>
+        
+
+<div class="pdp-longdesc">
+  <p id="pdpDescFull"></p>
+  <ul id="pdpDestaques" class="pdp-destaques" hidden></ul>
+</div>
+
+        <div class="pdp-video reveal" id="pdpVideoWrap" style="display:none;">
+          <h3>Vídeo</h3>
+          <div class="pdp-video-box">
+            <iframe id="pdpVideo" src="" title="Vídeo do produto" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+  </main>
+
+ 
+<div id="footer"></div>  <!-- SCRIPTS -->
+
+
+<script src="./cliente-storage.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="./js/supabase-api.js"></script>
+
+<script src="./script.js?v=ofertas-fichas-52"></script>
+<script src="./oferta-detalhe.js?v=1"></script>
+
 </body>
 </html>
