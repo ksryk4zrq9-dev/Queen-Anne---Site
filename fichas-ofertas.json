@@ -1,0 +1,557 @@
+{
+  "iPhone 18 Pro Max A3473 256 GB Silver": {
+    "especificacoes": {
+      "Marca": "Apple",
+      "Modelo": "A3473",
+      "Cor": "Prata",
+      "Armazenamento": "256 GB",
+      "Tela": "OLED de 6,9″",
+      "SIM": "Dual eSIM",
+      "Conexão": "5G e USB-C",
+      "Chip": "Apple A20 Pro"
+    },
+    "descricao": "A versão prata de 256 GB combina uma tela ampla com conectividade 5G e sistema de câmeras traseiras de 48 MP. A configuração A3473 usa eSIM. Confira a compatibilidade com a operadora antes de ativar a linha.",
+    "fontes": [
+      "https://nissei.com/br/eletronica/celulares-tabletas/celulares-accesorios/iphones/apple-iphone-18-pro-max-mjw54ll-a-5g-dual-esim-256-gb-silver-zxc"
+    ]
+  },
+  "Apple Watch Series 12 46 mm": {
+    "especificacoes": {
+      "Marca": "Apple",
+      "Linha": "Watch Series 12",
+      "Caixa": "46 mm",
+      "Versão": "GPS",
+      "Cor": "Preto"
+    },
+    "descricao": "Relógio de 46 mm com GPS para registrar percursos em atividades compatíveis. A configuração preta tem visual discreto para uso diário. O tamanho da pulseira deve ser confirmado na caixa.",
+    "fontes": [
+      "https://www.pcdiga.com/apple-watch-series-12-gps-46mm-aluminio-preto-c-bracelete-desportiva-preta-s-m-mjek4ql-a-195951227009"
+    ]
+  },
+  "Redmi Note 17 Pro 5G 8/256 GB": {
+    "especificacoes": {
+      "Marca": "Xiaomi",
+      "Modelo": "Redmi Note 17 Pro 5G",
+      "RAM": "8 GB",
+      "Armazenamento": "256 GB",
+      "Rede": "5G",
+      "Cor da oferta": "Laranja"
+    },
+    "descricao": "A oferta corresponde à configuração laranja de 8 GB de RAM e 256 GB de armazenamento. O aparelho combina acesso a redes 5G com espaço para aplicativos, fotos e vídeos. A configuração anunciada é a da unidade da loja.",
+    "fontes": [
+      "https://www.mi.com/br/product/redmi-note-17-pro-5g/specs/"
+    ]
+  },
+  "Monitor gamer Smartfy curvo UWQHD 34″": {
+    "especificacoes": {
+      "Marca": "Smartfy",
+      "Formato": "Curvo ultrawide",
+      "Tela": "34″",
+      "Classe de resolução": "UWQHD"
+    },
+    "descricao": "Monitor gamer de 34 polegadas com painel curvo e área ultrawide para jogos, edição e trabalho com janelas lado a lado. Confira a referência na caixa para confirmar taxa de atualização e entradas antes de escolher o cabo.",
+    "fontes": [
+      "https://comparaguay.com.py/monitor-gamer-smartfy-mgs34p-uwqhd-200hz-displayporthdmiaux-curvo-1500r-34__5836601/"
+    ]
+  },
+  "JBL Flip 7": {
+    "especificacoes": {
+      "Marca": "JBL",
+      "Modelo": "Flip 7",
+      "Conexão": "Bluetooth",
+      "Proteção": "IP68",
+      "Áudio em grupo": "Auracast",
+      "Autonomia anunciada": "Até 16 h com Playtime Boost"
+    },
+    "descricao": "Caixa portátil para ouvir música em casa ou levar em passeios. A proteção IP68 e o formato compacto ajudam no uso ao ar livre. A autonomia varia com o volume e os recursos utilizados.",
+    "fontes": [
+      "https://news-latam.harman.com/pt/releases/som-lendario-para-todas-as-aventuras-jbl-flip-7-chega-ao-mercado-brasileiro"
+    ]
+  },
+  "Projetor Wanbo Cube 1 350 lúmens HD": {
+    "especificacoes": {
+      "Marca": "Wanbo",
+      "Modelo": "Cube 1",
+      "Brilho": "350 lúmens ANSI",
+      "Resolução nativa": "1280 × 720",
+      "Sistema": "Android TV",
+      "Suporte": "Base articulada"
+    },
+    "descricao": "Projetor HD compacto com base articulada para direcionar a projeção. O Android TV dá acesso a aplicativos compatíveis. O brilho é informado em lúmens ANSI e a projeção fica mais visível com iluminação controlada.",
+    "fontes": [
+      "https://www.bhphotovideo.com/c/product/1974305-REG/wanbo_cube_1_sky_blue_cube_1_350_lumen_hd.html"
+    ]
+  },
+  "Scooter elétrica Interbras X13 Neo": {
+    "especificacoes": {
+      "Marca": "Interbras",
+      "Linha": "X13 Neo",
+      "Tipo": "Scooter elétrica",
+      "Cor da oferta": "Branca",
+      "Equipamentos visíveis": "Cesta frontal e assento com encosto"
+    },
+    "descricao": "Scooter elétrica branca com cesta dianteira para pequenos volumes e encosto traseiro. Antes de fechar o pedido, confirme na unidade da loja a bateria, o motor e a autonomia, pois a linha tem configurações distintas.",
+    "fontes": [
+      "https://www.atlanticoshop.com.py/index.php?product_id=52299&route=product%2Fproduct"
+    ]
+  },
+  "Roteador TP-Link Archer AX12 AX1500": {
+    "especificacoes": {
+      "Marca": "TP-Link",
+      "Modelo": "Archer AX12",
+      "Padrão": "Wi-Fi 6",
+      "Classe": "AX1500",
+      "5 GHz": "Até 1.201 Mbps",
+      "2,4 GHz": "Até 300 Mbps",
+      "Antenas": "Quatro externas fixas"
+    },
+    "descricao": "Roteador de duas bandas para distribuir a internet em casa. A banda de 5 GHz prioriza velocidade e a de 2,4 GHz atende aparelhos compatíveis em distâncias maiores. As taxas indicadas são máximos teóricos do fabricante.",
+    "fontes": [
+      "https://www.tp-link.com/br/compare/?productIds=37630%2C65668&typeId=9"
+    ]
+  },
+  "Massageador de pés More Fitness MF-20 110 V": {
+    "especificacoes": {
+      "Marca": "More Fitness",
+      "Modelo": "MF-20",
+      "Tipo": "Spa para os pés",
+      "Tensão": "110 V",
+      "Estrutura": "Dobrável"
+    },
+    "descricao": "Banheira dobrável para os pés com superfície de massagem. O formato facilita guardar após o uso. Confira o nível de água e as orientações de limpeza no manual da unidade de 110 V.",
+    "fontes": [
+      "https://www.shoppingchina.com.br/produto/banheira-de-pes-more-fitness-mf-20-110v-1041660"
+    ]
+  },
+  "Kit profissional Kemei KM-8540 bivolt": {
+    "especificacoes": {
+      "Marca": "Kemei",
+      "Modelo": "KM-8540",
+      "Tipo": "Kit de corte e acabamento",
+      "Alimentação": "Bivolt, conforme oferta",
+      "Conjunto": "Máquina de corte e máquina de acabamento"
+    },
+    "descricao": "O kit reúne duas máquinas com funções diferentes. A maior serve para o corte geral e a menor ajuda a definir contornos e detalhes. Confira os pentes e acessórios entregues na caixa.",
+    "fontes": [
+      "https://www.kemeieletronic.com.br/products/km-8540"
+    ]
+  },
+  "Modelador Enzo EN-1966 bivolt": {
+    "especificacoes": {
+      "Marca": "Enzo",
+      "Modelo": "EN-1966",
+      "Tipo": "Modelador de cachos",
+      "Alimentação anunciada": "Bivolt"
+    },
+    "descricao": "Modelador para trabalhar o cabelo em mechas e criar cachos. Como há anúncios do EN-1966 com tensões diferentes, confirme a etiqueta elétrica da unidade anunciada antes de ligar.",
+    "fontes": []
+  },
+  "Escova giratória Krab KBKC16 1200 W bivolt": {
+    "especificacoes": {
+      "Marca": "Krab",
+      "Modelo": "KBKC16",
+      "Tipo": "Escova giratória",
+      "Potência anunciada": "1.200 W",
+      "Alimentação anunciada": "Bivolt"
+    },
+    "descricao": "Escova elétrica giratória para secar e modelar os fios durante a escovação. Pode ser usada para dar acabamento a comprimento e pontas. Confira os acessórios e os ajustes de velocidade na embalagem.",
+    "fontes": []
+  },
+  "Antônio Banderas The Icon Supreme Woman": {
+    "especificacoes": {
+      "Marca": "Banderas",
+      "Linha": "The Icon Supreme Woman",
+      "Concentração": "Eau de Parfum Intense",
+      "Perfil": "Feminino"
+    },
+    "descricao": "Fragrância da linha The Icon Woman na concentração Eau de Parfum Intense. Indicada para quem procura um perfume de presença mais marcada. O volume do frasco deve ser confirmado na unidade da oferta.",
+    "fontes": [
+      "https://www.drogariavenancio.com.br/perf-antonio-b-the-icon-supreme-50ml/p"
+    ]
+  },
+  "Avec Blu Portofino 100 ml": {
+    "especificacoes": {
+      "Marca": "Avec",
+      "Linha": "Blu Portofino",
+      "Concentração": "Eau de Parfum",
+      "Volume": "100 ml",
+      "Perfil": "Unissex"
+    },
+    "descricao": "Perfume Avec Creations de 100 ml da linha Blu Portofino, também grafada Blu Portfino em revendas. A apresentação Eau de Parfum é indicada na embalagem.",
+    "fontes": [
+      "https://cellshop.com.br/produto/perfume-avec-creations-blu-portfino-edp-100ml-unissex/"
+    ]
+  },
+  "Arabiyat Sugar Vanilla": {
+    "especificacoes": {
+      "Marca": "Arabiyat",
+      "Linha": "Sugar Vanilla Cream Macaron",
+      "Concentração": "Eau de Parfum",
+      "Volume": "100 ml",
+      "Perfil": "Unissex",
+      "Notas": "Banana, chantilly e creme doce"
+    },
+    "descricao": "Fragrância gourmand que abre com banana, passa por um acorde de chantilly e termina com uma nota cremosa inspirada em sobremesa. A embalagem amarela corresponde à apresentação Vanilla Cream Macaron.",
+    "fontes": [
+      "https://myperfumes.ae/collections/eau-de-parfum/products/arabiyat-sugar-vanilla-cream-macaron-edp-100ml-unisex"
+    ]
+  },
+  "Escova secadora Smartfy ES04W bivolt": {
+    "especificacoes": {
+      "Marca": "Smartfy",
+      "Modelo": "ES04W",
+      "Potência": "1.200 W",
+      "Alimentação": "Bivolt",
+      "Ajustes": "Duas velocidades",
+      "Cor": "Branca"
+    },
+    "descricao": "Escova secadora para secar e modelar numa mesma etapa. As duas velocidades permitem ajustar o fluxo de ar durante a finalização. O código ES04W identifica a versão branca.",
+    "fontes": [
+      "https://www.topdekinformatica.com.br/produto/escova-secadora-smartfy-es04w-white-1200w-bivol-2-velocidade"
+    ]
+  },
+  "Ondulador Mega Star GWB008 32 mm bivolt": {
+    "especificacoes": {
+      "Marca": "Mega Star",
+      "Modelo": "GWB008",
+      "Cilindro": "32 mm",
+      "Potência": "55 W",
+      "Alimentação": "Bivolt"
+    },
+    "descricao": "Ondulador com cilindro de 32 mm para criar ondas mais largas e soltas. Trabalhe por mechas e siga o manual para selecionar a temperatura e o tempo de contato.",
+    "fontes": [
+      "https://genz.com.py/ondulador-megastar-pro-gwb008-bivolt-5060hz-55w-180-negro-local-218045-p19326"
+    ]
+  },
+  "Dexe Hair Brown 25 ml × 10": {
+    "especificacoes": {
+      "Marca": "Dexe",
+      "Linha": "Hair Color Shampoo",
+      "Cor": "Castanho",
+      "Apresentação": "10 sachês de 25 ml"
+    },
+    "descricao": "Shampoo colorante em sachês individuais. A embalagem reúne dez unidades de 25 ml. A tonalidade final depende da base do cabelo. Siga o teste de sensibilidade e as instruções da embalagem.",
+    "fontes": [
+      "https://www.megaeletronicos.com/producto/1683233/shampoo-colorante-dexe-hair-de-25ml-dark-brown-10-unidades"
+    ]
+  },
+  "Máscara Karseell 500 ml": {
+    "especificacoes": {
+      "Marca": "Karseell",
+      "Linha": "Maca Power Collagen",
+      "Apresentação": "Máscara capilar",
+      "Conteúdo": "500 ml"
+    },
+    "descricao": "Máscara de tratamento capilar em pote de 500 ml. Destinada ao cuidado dos fios na rotina de lavagem. Aplique e enxágue conforme o rótulo.",
+    "fontes": []
+  },
+  "French Avenue Vulcan Feu": {
+    "especificacoes": {
+      "Marca": "French Avenue",
+      "Linha": "Vulcan Feu",
+      "Concentração": "Eau de Parfum",
+      "Volume": "100 ml"
+    },
+    "descricao": "Perfume French Avenue Vulcan Feu em frasco de 100 ml. A apresentação da oferta é o Eau de Parfum, com frasco e embalagem azul-turquesa.",
+    "fontes": [
+      "https://www.mercadolivre.com.br/vulcan-feu-original-tradicional-edp/p/MLB51869713"
+    ]
+  },
+  "Armaf Odyssey Mandarin Sky": {
+    "especificacoes": {
+      "Marca": "Armaf",
+      "Linha": "Odyssey Mandarin Sky",
+      "Concentração": "Eau de Parfum",
+      "Volume": "100 ml",
+      "Perfil": "Cítrico, gourmand e amadeirado",
+      "Notas": "Mandarina, laranja, caramelo, fava-tonca, vetiver e cedro"
+    },
+    "descricao": "A abertura de mandarina e laranja dá lugar a um coração doce de caramelo e fava-tonca. Vetiver e cedro aparecem no fundo. A ficha corresponde à versão regular Odyssey Mandarin Sky.",
+    "fontes": [
+      "https://armaf.com/products/odyssey-mega-for-men?_pos=1&_sid=8e5ed22b2&_ss=r"
+    ]
+  },
+  "Kit Marina de Bourbon": {
+    "especificacoes": {
+      "Marca": "Marina de Bourbon",
+      "Linha": "Rouge Royal",
+      "Apresentação": "Kit presente",
+      "Itens da apresentação consultada": "Perfume, loção corporal e nécessaire"
+    },
+    "descricao": "Kit da linha Rouge Royal que combina perfume e loção corporal com nécessaire para guardar os itens. Confira os volumes na caixa da unidade da promoção.",
+    "fontes": [
+      "https://www.lojadadebi.com.br/perfumaria/kit-marina-de-bourbon-rouge-royal-eau-de-parfum-locao-corporal-necessaire"
+    ]
+  },
+  "Ar-condicionado Climax inverter R410 12.000 BTU 220 V 60 Hz com kit": {
+    "especificacoes": {
+      "Marca": "Climax",
+      "Tipo": "Split Inverter",
+      "Capacidade": "12.000 BTU/h",
+      "Refrigerante": "R410A",
+      "Alimentação": "220 V, 60 Hz",
+      "Oferta": "Com kit"
+    },
+    "descricao": "Split inverter de 12.000 BTU/h anunciado com kit de instalação. A escolha da capacidade depende da área, insolação e ocupação do ambiente. Confira o conteúdo do kit com a loja.",
+    "fontes": [
+      "https://www.climax.com.py/p/32/aire-acondicionado-split-inverter-12-000-btus-1"
+    ]
+  },
+  "Ar-condicionado Smartfy inverter 18.000 BTU 220 V 60 Hz com kit": {
+    "especificacoes": {
+      "Marca": "Smartfy",
+      "Tipo": "Split Inverter",
+      "Capacidade": "18.000 BTU/h",
+      "Alimentação": "220 V, 60 Hz",
+      "Oferta": "Com kit"
+    },
+    "descricao": "Split inverter Smartfy de 18.000 BTU/h. A oferta inclui kit, conforme anunciado. Confirme a referência da unidade e o dimensionamento do ambiente com o instalador.",
+    "fontes": [
+      "https://mobile.comprasparaguai.com.br/ar-condicionado-smartfy-ar02i-18000btu-quentefrio-inverter-220v-5060hz-branco__5616539/"
+    ]
+  },
+  "Ar-condicionado Smartfy inverter 24.000 BTU 220 V 60 Hz com kit": {
+    "especificacoes": {
+      "Marca": "Smartfy",
+      "Tipo": "Split Inverter",
+      "Capacidade": "24.000 BTU/h",
+      "Alimentação": "220 V, 60 Hz",
+      "Oferta": "Com kit"
+    },
+    "descricao": "Split inverter Smartfy de 24.000 BTU/h anunciado com kit. A capacidade atende projetos que pedem maior carga térmica, definida pelo instalador conforme as condições do local.",
+    "fontes": [
+      "https://www.topdekinformatica.com.br/produto/ar-cond-24000-smartfy-ar03i-inverter-220-50hz-60h-c-kit-quen-frio-codigo-435708"
+    ]
+  },
+  "Panela de pressão Luma Bella 5 L 110 V": {
+    "especificacoes": {
+      "Marca": "Luma Bella",
+      "Tipo": "Panela de pressão elétrica",
+      "Capacidade": "5 L",
+      "Alimentação": "110 V"
+    },
+    "descricao": "Panela elétrica de pressão de 5 litros para preparar alimentos como feijão, carnes e caldos. Respeite o limite de enchimento e siga o manual para fechamento, cocção e liberação da pressão.",
+    "fontes": []
+  },
+  "Ventilador portátil Krab recarregável solar com umidificador": {
+    "especificacoes": {
+      "Marca": "Krab",
+      "Modelo": "KBVPS20",
+      "Potência": "10 W",
+      "Reservatório": "160 ml",
+      "Recursos": "Umidificador, painel solar e bateria recarregável",
+      "Cor": "Verde"
+    },
+    "descricao": "Ventilador portátil verde com reservatório para umidificação. Pode ser usado sobre uma superfície firme ou com o suporte. O painel solar é um recurso de recarga e o desempenho depende da iluminação.",
+    "fontes": [
+      "https://www.victoriastore.com.br/item/ventilador-portatil-krab-kbvps20-chumid-verde799912"
+    ]
+  },
+  "Liquidificador Mondial 1200 W 110 V": {
+    "especificacoes": {
+      "Marca": "Mondial",
+      "Tipo": "Liquidificador",
+      "Potência": "1.200 W",
+      "Alimentação": "110 V"
+    },
+    "descricao": "Liquidificador de 1.200 W para preparar sucos, vitaminas e misturas. A unidade anunciada é 110 V. Confira o código do modelo na embalagem para confirmar a capacidade da jarra e os acessórios.",
+    "fontes": []
+  },
+  "Churrasqueira Luma Bella 220 V": {
+    "especificacoes": {
+      "Marca": "Luma Bella",
+      "Tipo": "Churrasqueira elétrica vertical",
+      "Alimentação": "220 V",
+      "Formato": "Com espetos"
+    },
+    "descricao": "Churrasqueira elétrica em formato vertical para preparar porções em espetos. Confira a quantidade de espetos, o modo de limpeza e a alimentação na caixa da unidade.",
+    "fontes": [
+      "https://img.tcheloco.com.py/br/churrasqueiras/570879-churrasqueira-eletrica-luma-bella-lb-58004-220v.html"
+    ]
+  },
+  "Desidratador de alimentos Winn Ing Star 220 V": {
+    "especificacoes": {
+      "Marca": "Winning Star",
+      "Tipo": "Desidratador de alimentos",
+      "Alimentação": "220 V",
+      "Estrutura": "Bandejas empilháveis"
+    },
+    "descricao": "Desidratador de bandejas empilháveis para frutas, legumes e ervas. O tempo de preparo depende do tamanho dos cortes e da umidade dos alimentos. Siga as instruções de uso e conservação do fabricante.",
+    "fontes": [
+      "https://img.tcheloco.com.py/br/eletrodomesticos/572088-desidratador-de-alimentos-winningstar-st-9990-220v.html"
+    ]
+  },
+  "Moto elétrica infantil": {
+    "especificacoes": {
+      "Tipo": "Moto elétrica infantil",
+      "Configuração visual": "Três rodas",
+      "Cor da oferta": "Cinza"
+    },
+    "descricao": "Motocicleta infantil de três rodas, na cor cinza. Confirme faixa etária, limite de peso, bateria e carregador na caixa antes de comprar. O uso deve seguir as orientações do fabricante e ter supervisão adulta.",
+    "fontes": []
+  },
+  "Guarda-sol liso 115 cm": {
+    "especificacoes": {
+      "Tipo": "Guarda-sol liso",
+      "Medida anunciada": "115 cm",
+      "Cor da oferta": "Verde"
+    },
+    "descricao": "Guarda-sol verde liso para criar sombra em áreas externas. Confira como a medida é indicada na embalagem e se o suporte faz parte da unidade vendida.",
+    "fontes": []
+  },
+  "Kit colchão inflável Intex 152 × 203 × 25 cm L64765": {
+    "especificacoes": {
+      "Marca": "Intex",
+      "Modelo": "64765",
+      "Tamanho": "Queen",
+      "Dimensões": "152 × 203 × 25 cm",
+      "Conjunto": "Colchão, inflador e almofadas"
+    },
+    "descricao": "Kit de colchão inflável Queen para camping ou receber visitas. Acompanha inflador e almofadas. Use sobre uma superfície plana e livre de objetos pontiagudos.",
+    "fontes": [
+      "https://www.mercadolivre.com.br/colchao-inflavel-queen-intex-2-travesseiros-e-bomba-manual/up/MLBU1727026950"
+    ]
+  },
+  "Aquecedor de alimentos 110 V": {
+    "especificacoes": {
+      "Tipo": "Aquecedor de alimentos",
+      "Formato": "Tapete dobrável",
+      "Alimentação": "110 V"
+    },
+    "descricao": "Aquecedor em formato de tapete para ajudar a manter pratos já preparados aquecidos à mesa. Confira os recipientes compatíveis e as instruções elétricas na embalagem.",
+    "fontes": []
+  },
+  "Forno Maryland 120 litros 220 V": {
+    "especificacoes": {
+      "Marca": "Maryland",
+      "Tipo": "Forno elétrico de bancada",
+      "Capacidade": "120 L",
+      "Alimentação anunciada": "220 V",
+      "Acabamento": "Inox"
+    },
+    "descricao": "Forno elétrico de grande capacidade para assar porções grandes. Confira as medidas externas, o espaço de ventilação e a potência na etiqueta antes de definir onde instalar.",
+    "fontes": [
+      "https://www.innovagame.com.py/inicio/9435-horno-mesa-maryland-120l-mr-e08120r-2800w-spi"
+    ]
+  },
+  "Chave de impacto INGCO 230 Nm": {
+    "especificacoes": {
+      "Marca": "INGCO",
+      "Modelo": "CIWLI20236",
+      "Tipo": "Chave de impacto sem fio",
+      "Torque máximo": "230 Nm",
+      "Plataforma": "20 V"
+    },
+    "descricao": "Ferramenta de impacto para apertar e soltar fixadores. O torque máximo divulgado para o modelo é de 230 Nm. Para apertos com especificação precisa, verifique o torque final com ferramenta adequada.",
+    "fontes": [
+      "https://www.ingco.com/sg/product/cordless-impact-driver-wrench/CIWLI20236"
+    ]
+  },
+  "Kit INGCO 2 peças CKLI20256": {
+    "especificacoes": {
+      "Marca": "INGCO",
+      "Modelo": "CKLI20256",
+      "Plataforma": "P20S 20 V",
+      "Furadeira de impacto": "66 Nm",
+      "Esmerilhadeira": "Disco de 115 mm",
+      "Motor": "Sem escovas"
+    },
+    "descricao": "Combo com duas ferramentas para furar, parafusar e trabalhar com abrasivos compatíveis. A furadeira tem torque de até 66 Nm e a esmerilhadeira aceita disco de 115 mm. Confira o conteúdo da caixa e utilize os acessórios de proteção indicados.",
+    "fontes": [
+      "https://www.ingco.com.br/combo-parafusadeira-66nm-esmerilhadeira-115mm-20v-p20s-ingco-ckli20256-9/p"
+    ]
+  },
+  "Lousa infantil 3 em 1": {
+    "especificacoes": {
+      "Tipo": "Lousa infantil",
+      "Configuração": "3 em 1",
+      "Cor da oferta": "Rosa"
+    },
+    "descricao": "Lousa infantil para desenhar e praticar a escrita em atividades recreativas. Confirme as três funções, os acessórios da caixa e a faixa etária recomendada na embalagem.",
+    "fontes": []
+  },
+  "Tênis Adidas": {
+    "especificacoes": {
+      "Marca": "Adidas",
+      "Tipo": "Tênis",
+      "Cor da oferta": "Preto com listras brancas",
+      "Solado na imagem": "Marrom"
+    },
+    "descricao": "Tênis Adidas preto, com três listras brancas e sola marrom, conforme a oferta. Confira a referência e a numeração em loja, pois o panfleto não identifica a linha do modelo.",
+    "fontes": []
+  },
+  "Cadeira de alimentação infantil": {
+    "especificacoes": {
+      "Tipo": "Cadeira de alimentação infantil",
+      "Cor da oferta": "Verde-água e branca",
+      "Recurso visível": "Bandeja"
+    },
+    "descricao": "Cadeira infantil com bandeja para as refeições. Antes de usar, confirme a faixa etária e o peso permitido, e siga as instruções de instalação e de uso do sistema de retenção da unidade.",
+    "fontes": []
+  },
+  "Espumante Piccini Prosecco Rosé 750 ml": {
+    "especificacoes": {
+      "Marca": "Piccini",
+      "Estilo": "Prosecco DOC Rosé",
+      "Classificação": "Extra Dry",
+      "Origem": "Itália",
+      "Volume": "750 ml"
+    },
+    "descricao": "Espumante italiano rosé com perfil frutado, adequado para servir fresco como aperitivo ou acompanhar entradas leves.",
+    "fontes": [
+      "https://uswinternational.com/piccini-prosecco-rose-doc-extra-dry/"
+    ]
+  },
+  "Espumante Vilarnau Cava Brut Reserva 750 ml": {
+    "especificacoes": {
+      "Marca": "Vilarnau",
+      "Estilo": "Cava Brut Reserva",
+      "Origem": "Espanha",
+      "Volume": "750 ml",
+      "Perfil": "Seco"
+    },
+    "descricao": "Cava espanhol seco com notas cítricas e de frutas brancas. Pode acompanhar aperitivos, queijos suaves e pratos leves.",
+    "fontes": [
+      "https://www.emporioherbst.com.br/cava-esp-vilarnau-brut"
+    ]
+  },
+  "Espumante Freixenet Ice semi-seco 750 ml": {
+    "especificacoes": {
+      "Marca": "Freixenet",
+      "Linha": "ICE Blanco",
+      "Estilo": "Cava Demi-Sec",
+      "Origem": "Espanha",
+      "Volume": "750 ml",
+      "Perfil": "Semisseco"
+    },
+    "descricao": "Cava branco semisseco de perfil frutado, desenvolvido para ser servido bem gelado ou com gelo. A oferta corresponde à garrafa branca de 750 ml.",
+    "fontes": [
+      "https://www.freixenet.com.br/ice-750ml-8410036805807/p"
+    ]
+  },
+  "Espumante Villa Sandi Rosé 750 ml": {
+    "especificacoes": {
+      "Marca": "Villa Sandi",
+      "Estilo": "Espumante rosé",
+      "Origem": "Itália",
+      "Volume": "750 ml"
+    },
+    "descricao": "Espumante italiano rosé para servir fresco com entradas e pratos leves. Confira a classificação e a linha no rótulo da unidade da oferta.",
+    "fontes": [
+      "https://www.villasandi.it/en/rose-spumante-il-fresco.html"
+    ]
+  },
+  "Champagne Moët & Chandon Brut 750 ml": {
+    "especificacoes": {
+      "Marca": "Moët & Chandon",
+      "Linha": "Brut Impérial",
+      "Estilo": "Champagne Brut",
+      "Origem": "Champagne, França",
+      "Volume": "750 ml"
+    },
+    "descricao": "Champagne brut de perfil fresco e frutado, com notas de frutas brancas e cítricas. Sirva resfriado como aperitivo ou com entradas e pratos delicados.",
+    "fontes": [
+      "https://www.carrefour.com.br/produto/champagne-moet-chandon-brut-750ml-8652004"
+    ]
+  }
+}
