@@ -29,10 +29,11 @@
       "fotoOferta": "Imgparte3/oferta-04.webp"
     },
     {
-      "tipo": "panfleto",
+      "tipo": "variante",
       "nome": "JBL Flip 7",
       "preco": 74.99,
-      "fotoOferta": "Imgparte3/oferta-05.webp"
+      "fotoOferta": "Imgparte3/oferta-05.webp",
+      "codigo": 1249910
     },
     {
       "tipo": "variante",
@@ -279,10 +280,11 @@
       "fotoOferta": "Imgparte3/oferta-42.webp"
     },
     {
-      "tipo": "panfleto",
+      "tipo": "produto",
       "nome": "Espumante Freixenet Ice semi-seco 750 ml",
       "preco": 10.2,
-      "fotoOferta": "Imgparte3/oferta-43.webp"
+      "fotoOferta": "Imgparte3/oferta-43.webp",
+      "codigo": 73
     },
     {
       "tipo": "produto",
